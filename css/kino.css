@@ -1,0 +1,94 @@
+/* ===== STYL „KINO” – cała strona główna w tonacji filmów: ciepła noc, krem i złoto ===== */
+body.n-home{
+  --bg:#14110E; --panel:#1C1814; --ink:#F3ECE1; --text:#CDC4B6; --muted:#A39888; --label:#A39888;
+  --line:#2C2722; --line-2:#3A342D; --bronze:#C9A77A; --bronze-dark:#E0C29A;
+  background:#14110E!important; color:var(--text);
+}
+/* tło: zamiast jasnych plam – ziarno filmu i ciepła winieta */
+body.n-home .bg-fx{background:radial-gradient(ellipse at 50% 0%,#1F1A15 0%,#14110E 60%)}
+body.n-home .bg-fx .orb{opacity:.18;mix-blend-mode:screen}
+body.n-home::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:kGrain 1.2s steps(6) infinite}
+@keyframes kGrain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* przejście z filmu – w ciemność, nie w krem */
+body.n-home .n-hero::after,body.n-home .n-hero .n-fade{background:linear-gradient(180deg,rgba(20,17,14,0),#14110E)!important}
+
+/* nagłówek: zawsze ciemne szkło */
+body.n-home .site-header{background:rgba(20,17,14,.55)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+body.n-home .site-header .nav-links>a:not(.btn),body.n-home .site-header .dd>button{color:#EDE6DB}
+body.n-home .site-header .dd-menu,body.n-home .site-header .dd .menu{background:#1C1814!important;border-color:#3A342D!important}
+body.n-home .site-header .dd-menu a,body.n-home .site-header .dd .menu a{color:#E5DDD0!important}
+body.n-home .nav-logo img{filter:brightness(1.55) saturate(.9)}
+
+/* typografia */
+body.n-home h1,body.n-home h2,body.n-home h3,body.n-home h4{color:var(--ink)}
+body.n-home .n-goldtx{background:linear-gradient(100deg,#B98F5C 0%,#E9CFA3 45%,#C49A62 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body.n-home .x-lbl,body.n-home .n-dgrp{color:#C9A77A}
+
+/* przyciski */
+body.n-home .btn-primary,body.n-home .x-btn,body.n-home .n-ct-b1{background:#D9B98E!important;color:#1A1612!important;border-color:#D9B98E!important}
+body.n-home .btn-primary:hover,body.n-home .x-btn:hover,body.n-home .n-ct-b1:hover{background:#ECD3AB!important}
+body.n-home .btn-outline,body.n-home .n-ct-b2{background:transparent!important;color:#F3ECE1!important;border-color:rgba(243,236,225,.38)!important}
+body.n-home .btn-outline:hover,body.n-home .n-ct-b2:hover{background:#F3ECE1!important;color:#14110E!important}
+body.n-home .x-more{color:#F3ECE1;border-color:#C9A77A}
+
+/* karty – ciemne szkło zamiast kremowych */
+body.n-home .x-card,body.n-home .n-dcard,body.n-home #n-dcard{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015))!important;border:1px solid rgba(233,207,163,.14)!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)!important;border-radius:18px}
+body.n-home .x-fr,body.n-home .x-vs .x-us{background:linear-gradient(160deg,rgba(217,185,142,.10),rgba(217,185,142,.02))!important;border-color:rgba(217,185,142,.28)!important}
+body.n-home .x-fr::before{background:radial-gradient(circle,rgba(217,185,142,.12),transparent 65%)}
+body.n-home .x-frl li,body.n-home .x-frl li:first-child,body.n-home .x-ans,body.n-home .x-res{border-color:rgba(243,236,225,.1)}
+body.n-home .x-chip{color:#E5DDD0;border-color:rgba(243,236,225,.2)}
+body.n-home .x-chip[aria-pressed=true],body.n-home .x-terms button[aria-pressed=true]{background:#D9B98E;border-color:#D9B98E;color:#1A1612}
+body.n-home .x-terms button{color:#E5DDD0;border-color:rgba(243,236,225,.2)}
+body.n-home .x-terms button small{color:#A39888}
+body.n-home .x-terms button[aria-pressed=true] small{color:#5E4A33}
+body.n-home .x-calc input[type=date]{background:rgba(0,0,0,.35);border-color:rgba(243,236,225,.2);color:#F3ECE1;color-scheme:dark}
+body.n-home .x-left{background:rgba(217,185,142,.14);color:#E9CFA3}
+body.n-home .x-ans li::before{background:#D9B98E;box-shadow:0 0 0 5px rgba(217,185,142,.15)}
+body.n-home .x-vs .no{color:#6E6458}
+body.n-home .x-steps::before{background:#3A342D}
+body.n-home .x-step i{background:#14110E;border-color:#3A342D}
+
+/* usługi (pokrętło) */
+body.n-home .n-dial-l,body.n-home .n-dlabels a,body.n-home .n-dlabels span{color:#8E8475}
+body.n-home .n-dlabels .on,body.n-home .n-dlabels a.on{color:#F3ECE1}
+body.n-home .n-arc{opacity:.55}
+
+/* sekcja doradcy – portret jak kadr z filmu */
+body.n-home .n-me-img img{filter:saturate(.9) contrast(1.05)}
+body.n-home .n-me-ros{opacity:.5}
+body.n-home .x-kidp img{filter:invert(1);opacity:.9}
+body.n-home .x-kidp span{border-color:rgba(243,236,225,.15)}
+
+/* cennik */
+body.n-home .n-prs{border-color:#3A342D}
+body.n-home .n-pr{color:#F3ECE1}
+body.n-home .n-pr+.n-pr{border-color:#3A342D}
+body.n-home .n-pr:hover{background:rgba(217,185,142,.06)}
+
+/* kontakt: zamiast beżowej mapy – kadr z Ostrowa Tumskiego */
+body.n-home .n-map{background:#1C1814 url(/video/ostrow.jpg) center/cover!important;border:1px solid rgba(233,207,163,.18)!important;position:relative;overflow:hidden}
+body.n-home .n-map::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.15),rgba(20,17,14,.75))}
+body.n-home .n-map-ph{position:relative;color:#F3ECE1!important}
+body.n-home .n-map-ph *{color:#F3ECE1!important}
+body.n-home .n-ct-row b,body.n-home .n-ct-addr b{color:#C9A77A}
+body.n-home .n-ct-row span{color:#F3ECE1}
+
+/* stopka */
+body.n-home .footer,body.n-home .footer a{color:#A39888}
+body.n-home .footer a:hover{color:#E9CFA3}
+body.n-home .footer h4,body.n-home .footer b{color:#F3ECE1}
+body.n-home .footer img[src*="kidp-logo-ink"]{filter:invert(1);opacity:.8}
+body.n-home .n-fdiv,body.n-home .footer hr{border-color:#3A342D}
+
+@media (prefers-reduced-motion:reduce){body.n-home::after{animation:none}}
+/* poprawki */
+body.n-home .site-header::before{background:linear-gradient(180deg,rgba(20,17,14,.92) 0%,rgba(20,17,14,.75) 55%,rgba(20,17,14,0) 100%)!important}
+body.n-home .site-header{background:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.n-home .n-darr{background:rgba(255,255,255,.06)!important;border-color:rgba(243,236,225,.2)!important;color:#F3ECE1!important;box-shadow:none!important}
+body.n-home .n-darr:hover{background:#D9B98E!important;color:#14110E!important;border-color:#D9B98E!important}
+body.n-home img[src*="kidp-logo-ink"]{filter:invert(1)!important}
+body.n-home .n-me-img img{filter:brightness(.92) saturate(.9) contrast(1.05)}
+body.n-home .n-me-name .g{background:linear-gradient(100deg,#B98F5C 0%,#E9CFA3 45%,#C49A62 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
