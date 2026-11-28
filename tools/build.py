@@ -126,7 +126,7 @@ def footer_html():
       </div>
       <nav aria-label="Doradztwo podatkowe"><span class="k">Doradztwo</span>{col(P_DOR)}</nav>
       <nav aria-label="Księgowość"><span class="k">Księgowość</span>{col(P_KSI)}<span class="k" style="margin-top:14px">Okolice</span>{col(P_LOK)}</nav>
-      <nav aria-label="Informacje"><span class="k">Informacje</span><a href="/zespol/">Zespół</a><a href="/cennik/">Cennik</a><a href="https://share.google/NmuxQZlwzieY9TcN3" target="_blank" rel="noopener">Wizytówka Google</a><a href="/polityka-prywatnosci.html">RODO (Polityka prywatności)</a><a href="/aml.html">AML</a><a href="/dokumenty/procedura-sygnalisci-rkdp.pdf" target="_blank" rel="noopener">Sygnaliści</a><a href="/dokumenty/regulamin-umowy-do-31-12-2025.pdf" target="_blank" rel="noopener">Regulamin (umowy do 31.12.2025)</a><a href="#" data-zgoda-open>Ustawienia cookies</a></nav>
+      <nav aria-label="Informacje"><span class="k">Informacje</span><a href="/zespol/">Zespół</a><a href="/cennik/">Cennik</a><a href="/kalkulator-terminow/">Kalkulator terminów</a><a href="https://share.google/NmuxQZlwzieY9TcN3" target="_blank" rel="noopener">Wizytówka Google</a><a href="/polityka-prywatnosci.html">RODO (Polityka prywatności)</a><a href="/aml.html">AML</a><a href="/dokumenty/procedura-sygnalisci-rkdp.pdf" target="_blank" rel="noopener">Sygnaliści</a><a href="/dokumenty/regulamin-umowy-do-31-12-2025.pdf" target="_blank" rel="noopener">Regulamin (umowy do 31.12.2025)</a><a href="#" data-zgoda-open>Ustawienia cookies</a></nav>
     </div>
     <div class="footer-bottom">
       <span>© <span class="year">2026</span> RKDP spółka doradztwa podatkowego sp. z o.o. Wszelkie prawa zastrzeżone.</span>
@@ -289,7 +289,7 @@ def aside_html(links):
   <div class="aside-card">
     <span class="eyebrow">Konsultacja</span>
     <h2>Porozmawiajmy o Twojej sprawie</h2>
-    <p>Zadzwoń albo wybierz termin w kalendarzu. Masz pismo z urzędu? Przygotuj datę jego doręczenia.</p>
+    <p>Zadzwoń albo wybierz termin w kalendarzu. Masz pismo z urzędu? Przygotuj datę jego doręczenia – <a href="/kalkulator-terminow/">policz termin</a>.</p>
     <a class="btn btn-primary" href="{BOOK}" target="_blank" rel="noopener">Wybierz termin {ARROW}</a>
     <a class="tel" href="{PHONE_HREF}">{PHONE}</a>
   </div>
@@ -514,11 +514,71 @@ def build_pricing_page():
     write('cennik/index.html', body)
 
 
+def build_terms_page():
+    tool = open(os.path.join(ROOT, 'tools', 'partials', 'pismo.html'), encoding='utf-8').read()
+    path = '/kalkulator-terminow/'
+    crumbs = [('Strona główna', '/'), ('Kalkulator terminów', path)]
+    faq = [
+        ('Od kiedy liczy się termin na odpowiedź urzędowi?', 'Od dnia następującego po dniu doręczenia pisma. Dnia doręczenia nie wlicza się do terminu (art. 12 § 1 Ordynacji podatkowej).'),
+        ('Co jeśli termin kończy się w sobotę lub święto?', 'Termin przesuwa się na najbliższy dzień, który nie jest sobotą ani dniem ustawowo wolnym od pracy (art. 12 § 5 Ordynacji podatkowej).'),
+        ('Czy wystarczy wysłać pismo w ostatnim dniu terminu?', 'Tak, jeśli przed upływem terminu nadasz je w placówce pocztowej operatora wyznaczonego albo wyślesz elektronicznie, np. przez e-Urząd Skarbowy lub ePUAP (art. 12 § 6 Ordynacji podatkowej).'),
+        ('Nie odebrałem listu z awizo. Od kiedy liczyć termin?', 'Przy doręczeniu zastępczym pismo uważa się za doręczone z upływem 14 dni od pierwszego zawiadomienia o pozostawieniu go w placówce (art. 150 Ordynacji podatkowej). Termin liczy się od tego dnia, nawet jeśli listu nie odebrałeś.'),
+        ('Termin już minął. Co mogę zrobić?', 'Można złożyć wniosek o przywrócenie terminu – w ciągu 7 dni od ustania przyczyny uchybienia, jednocześnie z dokonaniem czynności, i trzeba uprawdopodobnić brak winy (art. 162 Ordynacji podatkowej). Warto od razu skontaktować się z doradcą.'),
+    ]
+    ld = [breadcrumb_ld(crumbs), faq_ld(faq)]
+    body = head('Kalkulator terminów – ile masz czasu na odpowiedź urzędowi | RKDP', 'Policz ostatni dzień na odpowiedź na wezwanie, odwołanie od decyzji lub skargę do WSA. Kalkulator uwzględnia weekendy i święta (art. 12 Ordynacji podatkowej).', path, extra_ld=ld)
+    body = body.replace('<link rel="stylesheet" href="/css/motion.css">', '<link rel="stylesheet" href="/css/motion.css">\n<link rel="stylesheet" href="/css/nowe.css">')
+    body += f"""<main>
+<section class="wrap page-hero"><div class="inner">
+  {crumbs_html(crumbs)}
+  <h1>Pismo z urzędu? Policz termin.</h1>
+  <p class="lead">Wpisz datę doręczenia i wybierz termin z pisma. Kalkulator pokaże ostatni dzień na odpowiedź, z uwzględnieniem weekendów i świąt.</p>
+</div></section>
+<section class="x-sec x-sec-sub" id="pismo"><div class="wrap">
+{tool}
+</div></section>
+<div class="wrap page-body">
+  <article class="prose">
+{render_blocks([
+    ('h2', 'Jak liczyć terminy w sprawach podatkowych'),
+    ('p', 'Terminy w postępowaniu podatkowym liczy się według art. 12 Ordynacji podatkowej. Pierwszym dniem terminu jest dzień następujący po doręczeniu pisma. Jeżeli ostatni dzień przypada w sobotę lub dzień ustawowo wolny od pracy, termin kończy się w najbliższym dniu roboczym.'),
+    ('h2', 'Najczęstsze terminy'),
+    ('ul', ['Wezwanie urzędu skarbowego – termin wskazany w piśmie, najczęściej 7 lub 14 dni.',
+            'Wypowiedzenie się co do zebranego materiału przed wydaniem decyzji – 7 dni (art. 200 Ordynacji podatkowej).',
+            'Zażalenie na postanowienie – 7 dni od doręczenia (art. 236 Ordynacji podatkowej).',
+            'Odwołanie od decyzji – 14 dni od doręczenia (art. 223 Ordynacji podatkowej).',
+            'Skarga do wojewódzkiego sądu administracyjnego – 30 dni od doręczenia rozstrzygnięcia (art. 53 Prawa o postępowaniu przed sądami administracyjnymi).',
+            'Wniosek o uzasadnienie wyroku WSA – 7 dni od ogłoszenia lub doręczenia wyroku (art. 141 p.p.s.a.).',
+            'Skarga kasacyjna do NSA – 30 dni od doręczenia wyroku z uzasadnieniem (art. 177 p.p.s.a.).']),
+    ('p', 'Kalkulator jest narzędziem pomocniczym. Zawsze sprawdź termin i pouczenie w otrzymanym piśmie – a gdy sprawa jest poważna, skonsultuj ją z doradcą przed upływem terminu.'),
+])}
+{faq_html(faq)}
+{related_html(['czynnosci-sprawdzajace', 'kontrola-podatkowa', 'postepowanie-podatkowe', 'odwolanie-od-decyzji'], 'Jak możemy pomóc')}
+  </article>
+  {aside_html(['czynnosci-sprawdzajace', 'kontrola-podatkowa', 'postepowanie-podatkowe', 'odwolanie-od-decyzji', 'skarga-kasacyjna-nsa'])}
+</div>
+{cta_band('Termin biegnie?', 'Zadzwoń albo umów bezpłatną 20-minutową rozmowę – przygotuj datę doręczenia pisma.')}
+</main>
+{footer_html()}
+{NAV_JS}
+<script src="/js/nowe.js" defer></script>
+<script src="/js/fx.js" defer></script>
+<script src="/js/mobile.js" defer></script>
+<script src="/js/vendor/gsap.min.js" defer></script>
+<script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/js/vendor/lenis.min.js" defer></script>
+<script src="/js/motion.js" defer></script>
+</body>
+</html>
+"""
+    write('kalkulator-terminow/index.html', body)
+
+
 def build_sitemap():
     urls = [('/', '1.0', 'monthly')]
     urls += [(url(p['slug']), '0.8', 'monthly') for p in P_DOR + P_KSI]
     urls += [(url(p['slug']), '0.7', 'monthly') for p in P_LOK]
-    urls += [('/cennik/', '0.7', 'monthly'), ('/zespol/', '0.6', 'monthly')]
+    urls += [('/kalkulator-terminow/', '0.7', 'monthly'), ('/cennik/', '0.7', 'monthly'), ('/zespol/', '0.6', 'monthly')]
     urls += [('/aml.html', '0.3', 'yearly'), ('/polityka-prywatnosci.html', '0.2', 'yearly')]
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     x += ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, pr, c in urls)
@@ -588,6 +648,7 @@ if __name__ == '__main__':
     for p in P_LOK: counts[p['slug']] = build_page(p, 'Doradca podatkowy w okolicy')
     build_team_page()
     build_pricing_page()
+    build_terms_page()
     n = build_sitemap()
     if '--no-index' not in sys.argv: update_index()
     update_gtag()

@@ -148,3 +148,13 @@ a.x-kidp:hover span{color:var(--bronze)}
 .x-booknote span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .x-booknote-hero{justify-content:center;color:rgba(246,238,226,.82)}
 @media(max-width:640px){.x-booknote{font-size:13px;gap:4px 14px}}
+
+/* odnośnik do kalkulatora terminów (strona główna) */
+.x-tlink{padding:clamp(8px,2vw,24px) 0}
+.x-tlink a{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);text-align:center}
+.x-tlink span{font-size:16px;color:var(--muted)}
+.x-tlink b{font:600 clamp(19px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;border-bottom:1px solid var(--bronze);transition:color .2s}
+.x-tlink svg{align-self:center;color:var(--bronze);transition:transform .2s}
+.x-tlink a:hover b{color:var(--bronze)}
+.x-tlink a:hover svg{transform:translateX(4px)}
+.x-sec-sub{padding-top:0}
