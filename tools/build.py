@@ -35,7 +35,7 @@ from content_lokalne import PAGES as P_LOK
 from content_blog import POSTS
 from content_extra import EXTRA
 
-SITE = 'https://rkdp.pl'
+SITE = 'https://www.rkdp.pl'
 TODAY = '2026-10-13'
 PHONE = '+48 883 643 565'
 PHONE_HREF = 'tel:+48883643565'
@@ -575,6 +575,18 @@ def build_terms_page():
     write('kalkulator-terminow/index.html', body)
 
 
+def _lastmod(u):
+    """Data ostatniej zmiany strony: dziś, jeśli plik różni się od HEAD, inaczej data ostatniego commita z tym plikiem."""
+    rel = u.lstrip('/') + ('index.html' if u.endswith('/') else '')
+    try:
+        if _sp.run(['git', 'diff', '--quiet', 'HEAD', '--', rel], cwd=ROOT).returncode != 0:
+            return _dt.date.today().isoformat()
+        d = _sp.check_output(['git', 'log', '-1', '--format=%cs', '--', rel], cwd=ROOT, text=True).strip()
+        return d or _dt.date.today().isoformat()
+    except Exception:
+        return _dt.date.today().isoformat()
+
+
 def build_sitemap():
     urls = [('/', '1.0', 'monthly')]
     urls += [(url(p['slug']), '0.8', 'monthly') for p in P_DOR + P_KSI]
@@ -582,7 +594,7 @@ def build_sitemap():
     urls += [('/kalkulator-terminow/', '0.7', 'monthly'), ('/cennik/', '0.7', 'monthly'), ('/zespol/', '0.6', 'monthly')]
     urls += [('/aml.html', '0.3', 'yearly'), ('/polityka-prywatnosci.html', '0.2', 'yearly')]
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    x += ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, pr, c in urls)
+    x += ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{_lastmod(u)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, pr, c in urls)
     x += '</urlset>\n'
     write('sitemap.xml', x)
     return len(urls)
