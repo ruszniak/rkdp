@@ -141,3 +141,21 @@ a.x-kidp:hover span{color:var(--bronze)}
 /* Safari: przyciski w sekcji o doradcy ucinane od góry (warstwa z backdrop-filter w animowanym rodzicu) */
 .n-me-btns{transform:none!important;transition:none!important;padding:8px 0!important;margin-top:calc(clamp(26px,3vw,40px) - 8px)!important;overflow:visible!important}
 .n-me-btns .btn-outline{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.6)!important}
+
+/* Z czym przychodzą klienci */
+.x-probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.x-prob{position:relative;display:flex;flex-direction:column;gap:10px;min-height:220px;padding:clamp(24px,2.4vw,32px);padding-right:64px;border-radius:20px;background:#FFFDF9;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.x-prob:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 30px 60px -34px rgba(60,40,20,.45)}
+.x-prob-k{font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.x-prob b{font:700 clamp(19px,1.5vw,22px)/1.25 var(--serif);letter-spacing:-.015em}
+.x-prob-d{font-size:15px;line-height:1.6;color:var(--muted)}
+.x-prob i{position:absolute;right:24px;top:26px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--bronze);border:1px solid var(--line-2);transition:background .3s,color .3s,border-color .3s}
+.x-prob:hover i{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+@media(max-width:960px){.x-probs{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.x-probs{grid-template-columns:1fr}.x-prob{min-height:0}}
+/* co się dzieje po kliknięciu „Umów konsultację” */
+.x-booknote{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.x-booknote span{display:inline-flex;align-items:center;gap:7px}
+.x-booknote span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.x-booknote-hero{justify-content:center;color:rgba(246,238,226,.82)}
+@media(max-width:640px){.x-booknote{font-size:13px;gap:4px 14px}}
