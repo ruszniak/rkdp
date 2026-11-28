@@ -80,9 +80,11 @@
     if(!tn) return; var m=tn.textContent.match(/(\d+(?:[ \u00a0]\d{3})*)/); if(!m) return;
     var val=parseInt(m[1].replace(/\s/g,''),10); if(!val) return;
     var pre=tn.textContent.slice(0,m.index), post=tn.textContent.slice(m.index+m[1].length), o={v:0};
-    tn.textContent=pre+'0'+post;
-    gsap.to(o,{v:val,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 90%',once:true},
-      onUpdate:function(){tn.textContent=pre+Math.round(o.v)+post}});
+    // cena zostaje w tekście (czytelna dla Google i czytników); licznik rusza dopiero, gdy cena wjedzie na ekran
+    ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:function(){
+      gsap.fromTo(o,{v:0},{v:val,duration:1.6,ease:'power2.out',onUpdate:function(){tn.textContent=pre+Math.round(o.v)+post},
+        onComplete:function(){tn.textContent=pre+m[1]+post}});
+    }});
   });
 
   /* 7. Zdjęcie doradcy – delikatny parallax */
