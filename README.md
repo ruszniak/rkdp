@@ -28,3 +28,4 @@ Przed każdym commitem uruchom `python3 tools/build.py` – generator wpisze akt
 - Tag Google Ads `AW-18536853935` jest wstawiany w `<head>` wszystkich stron przez `tools/build.py` (stała `GTAG_HEAD`; strony pisane ręcznie – `index.html`, `polityka-prywatnosci.html`, `aml.html` – między znacznikami `<!-- gen:gtag -->`).
 - Tryb zgody Google (Consent Mode v2): domyślnie wszystko „denied”; pasek zgody i zapamiętanie wyboru (`localStorage: rkdp-zgoda`) są w `js/zgoda.js`. Link „Ustawienia cookies” (`data-zgoda-open`) otwiera pasek ponownie.
 - Konwersja „Kontakt – telefon / WhatsApp / e-mail (rkdp.pl)” (`send_to` w `js/zgoda.js`) liczy kliknięcia linków `tel:`, WhatsApp i `mailto:`.
+- Konwersja „Rezerwacja konsultacji (rkdp.pl)” – po potwierdzeniu rezerwacji kalendarz z app.ruszniak.io (repo rkdp-rozliczenia, `public/umow/umow.js`) wysyła `postMessage({type: "rkdp-umow-booked"})`; `js/zgoda.js` przyjmuje go tylko z originu https://app.ruszniak.io.

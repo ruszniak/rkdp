@@ -4,7 +4,8 @@
    linku tel:, WhatsApp lub mailto:. */
 (function () {
   var KEY = 'rkdp-zgoda';
-  var SEND_TO = 'AW-18536853935/w0IPCLjNrMEdEK_jh4dF';
+  var SEND_TO = 'AW-18536853935/w0IPCLjNrMEdEK_jh4dF';           // Kontakt – telefon / WhatsApp / e-mail
+  var SEND_TO_BOOKING = 'AW-18536853935/dQ0LCN7HscEdEK_jh4dF';   // Rezerwacja konsultacji (rkdp.pl)
 
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -63,6 +64,19 @@
       gtag('event', 'umow_otwarcie');
     }
   }, true);
+
+  var lastBooked = 0;
+  // Potwierdzona rezerwacja w kalendarzu (app.ruszniak.io w okienku) – konwersja „Rezerwacja konsultacji (rkdp.pl)”
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://app.ruszniak.io' || !e.data || e.data.type !== 'rkdp-umow-booked') return;
+    if (typeof window.gtag !== 'function') return;
+    var now = Date.now();
+    if (now - lastBooked < 5000) return; // ten sam sygnał wysłany ponownie – licz raz
+    lastBooked = now;
+    var kwota = Number(e.data.kwota) > 0 ? Number(e.data.kwota) : 1.0;
+    gtag('event', 'conversion', { send_to: SEND_TO_BOOKING, value: kwota, currency: 'PLN' });
+    gtag('event', 'umow_rezerwacja');
+  });
 
   // „Ustawienia cookies” – ponowne otwarcie paska
   document.addEventListener('click', function (e) {
