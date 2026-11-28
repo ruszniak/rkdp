@@ -34,6 +34,35 @@ PHONE_HREF = 'tel:+48883643565'
 EMAIL = 'kancelaria@rkdp.pl'
 BOOK = 'https://app.ruszniak.io/umow/'
 
+# Tag Google Ads (AW-18536853935) z trybem zgody (Consent Mode v2): bez zgody – „denied”.
+# Pasek zgody i pomiar konwersji „Kontakt” są w /js/zgoda.js.
+GTAG_ID = 'AW-18536853935'
+GTAG_HEAD = f'''<!-- gen:gtag -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+(function(){{var z=null;try{{z=localStorage.getItem('rkdp-zgoda')}}catch(e){{}}var g=z==='tak'?'granted':'denied';
+gtag('consent','default',{{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g,wait_for_update:500}});
+if(g==='denied')gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);}})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GTAG_ID}"></script>
+<script>gtag('js',new Date());gtag('config','{GTAG_ID}');</script>
+<script src="/js/zgoda.js" defer></script>
+<!-- /gen:gtag -->'''
+GTAG_STATIC = ('index.html', 'polityka-prywatnosci.html', 'aml.html')
+
+
+def update_gtag():
+    """Wstawia (lub odświeża) tag Google w <head> stron pisanych ręcznie."""
+    a, b = '<!-- gen:gtag -->', '<!-- /gen:gtag -->'
+    for name in GTAG_STATIC:
+        f = os.path.join(ROOT, name)
+        s = open(f, encoding='utf-8').read()
+        if a in s:
+            s = s[:s.index(a)] + GTAG_HEAD + s[s.index(b) + len(b):]
+        else:
+            s = s.replace('</head>', GTAG_HEAD + '\n</head>', 1)
+        open(f, 'w', encoding='utf-8').write(s)
+
 ALL_PAGES = P_DOR + P_KSI + P_LOK
 for _p in ALL_PAGES:
     _extra = EXTRA.get(_p['slug'])
@@ -89,7 +118,7 @@ def footer_html():
       </div>
       <nav aria-label="Doradztwo podatkowe"><span class="k">Doradztwo</span>{col(P_DOR)}</nav>
       <nav aria-label="Księgowość"><span class="k">Księgowość</span>{col(P_KSI)}<span class="k" style="margin-top:14px">Okolice</span>{col(P_LOK)}</nav>
-      <nav aria-label="Informacje"><span class="k">Informacje</span><a href="/zespol/">Zespół</a><a href="/cennik/">Cennik</a><a href="https://share.google/NmuxQZlwzieY9TcN3" target="_blank" rel="noopener">Wizytówka Google</a><a href="/polityka-prywatnosci.html">RODO (Polityka prywatności)</a><a href="/aml.html">AML</a><a href="/dokumenty/procedura-sygnalisci-rkdp.pdf" target="_blank" rel="noopener">Sygnaliści</a><a href="/dokumenty/regulamin-umowy-do-31-12-2025.pdf" target="_blank" rel="noopener">Regulamin (umowy do 31.12.2025)</a></nav>
+      <nav aria-label="Informacje"><span class="k">Informacje</span><a href="/zespol/">Zespół</a><a href="/cennik/">Cennik</a><a href="https://share.google/NmuxQZlwzieY9TcN3" target="_blank" rel="noopener">Wizytówka Google</a><a href="/polityka-prywatnosci.html">RODO (Polityka prywatności)</a><a href="/aml.html">AML</a><a href="/dokumenty/procedura-sygnalisci-rkdp.pdf" target="_blank" rel="noopener">Sygnaliści</a><a href="/dokumenty/regulamin-umowy-do-31-12-2025.pdf" target="_blank" rel="noopener">Regulamin (umowy do 31.12.2025)</a><a href="#" data-zgoda-open>Ustawienia cookies</a></nav>
     </div>
     <div class="footer-bottom">
       <span>© <span class="year">2026</span> RKDP spółka doradztwa podatkowego sp. z o.o. Wszelkie prawa zastrzeżone.</span>
@@ -178,6 +207,7 @@ def head(title, desc, path, og_type='website', extra_ld=()):
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/motion.css">
 <link rel="stylesheet" href="/css/mobile.css" media="(max-width:640px)">
+{GTAG_HEAD}
 {ld}</head>
 <body class="n-sub">
 <div class="n-aura" id="n-aura" aria-hidden="true"><span class="au a1"></span><span class="au a2"></span><span class="au a3"></span><span class="au a4"></span><span class="au a5"></span></div>
@@ -552,5 +582,6 @@ if __name__ == '__main__':
     build_pricing_page()
     n = build_sitemap()
     if '--no-index' not in sys.argv: update_index()
+    update_gtag()
     for k, v in counts.items(): print(f'{v:5d} słów  {k}')
     print(f'sitemap: {n} adresów')
