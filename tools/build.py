@@ -23,12 +23,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from content_doradztwo import PAGES as P_DOR
 from content_nowe import PAGES as P_NOWE
-_ins = {'wyplata-pieniedzy-ze-spolki': 'estonski-cit', 'firmy-rodzinne-sukcesja': 'fundacja-rodzinna', 'odwolanie-od-decyzji': 'egzekucja-administracyjna'}
+_ins = {'wyplata-pieniedzy-ze-spolki': ['estonski-cit'], 'firmy-rodzinne-sukcesja': ['fundacja-rodzinna'], 'czynnosci-sprawdzajace': ['postepowanie-podatkowe'], 'odwolanie-od-decyzji': ['skarga-kasacyjna-nsa', 'egzekucja-administracyjna']}
 _nowe = {p['slug']: p for p in P_NOWE}
 _l = []
 for _p in P_DOR:
     _l.append(_p)
-    if _p['slug'] in _ins: _l.append(_nowe[_ins[_p['slug']]])
+    for _s in _ins.get(_p['slug'], []): _l.append(_nowe[_s])
 P_DOR = _l
 from content_ksiegowosc import PAGES as P_KSI
 from content_lokalne import PAGES as P_LOK
@@ -96,9 +96,9 @@ def dd(label, pages):
 
 
 def nav_html():
-    dor = [p for p in P_DOR if p['slug'] not in ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'odwolanie-od-decyzji', 'egzekucja-administracyjna')]
+    dor = [p for p in P_DOR if p['slug'] not in ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'postepowanie-podatkowe', 'odwolanie-od-decyzji', 'skarga-kasacyjna-nsa', 'egzekucja-administracyjna')]
     dor = dor[:1] + [BY_SLUG['doradca-podatkowy-siechnice']] + dor[1:]
-    spory = [BY_SLUG[s] for s in ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'odwolanie-od-decyzji', 'egzekucja-administracyjna')]
+    spory = [BY_SLUG[s] for s in ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'postepowanie-podatkowe', 'odwolanie-od-decyzji', 'skarga-kasacyjna-nsa', 'egzekucja-administracyjna')]
     return ('<header class="site-header">\n  <div class="wrap nav">\n'
             '    <a href="/" class="nav-logo" aria-label="RKDP spółka doradztwa podatkowego – strona główna"><img src="/img/logo-rkdp.png" alt="RKDP spółka doradztwa podatkowego" width="183" height="54"></a>\n'
             '    <button class="menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>\n'
@@ -539,7 +539,7 @@ def update_index():
         s = s[:i] + '\n' + content + '\n' + s[j:]
     put('nav', nav_html())
     put('footer', re.sub(r'<br>Kancelaria: [^<]*', '', footer_html(), count=1))
-    kon_slugs = ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'odwolanie-od-decyzji', 'egzekucja-administracyjna')
+    kon_slugs = ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'postepowanie-podatkowe', 'odwolanie-od-decyzji', 'skarga-kasacyjna-nsa', 'egzekucja-administracyjna')
     groups = [('Doradztwo podatkowe', [p for p in P_DOR if p['slug'] not in kon_slugs]),
               ('Kontrole i postępowania', [p for p in P_DOR if p['slug'] in kon_slugs]),
               ('Księgowość', P_KSI)]
