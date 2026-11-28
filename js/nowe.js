@@ -23,6 +23,7 @@
   function diff(a,b){return Math.round((b-a)/864e5)}
   function dni(n){return n===1?'1 dzień':n+' dni'}
 
+  var tld=d.getElementById('x-tl-d');if(tld){var e7=today();e7.setDate(e7.getDate()+7);var r7=shift(e7);tld.textContent=fmt(r7);d.getElementById('x-tl-w').textContent=DOW[r7.getDay()]+(r7-e7?' – przesunięty z dnia wolnego':'')}
   var cd=d.getElementById('x-date'),cr=d.getElementById('x-res');
   if(cd&&cr){var term=7,t0=today();cd.value=new Date(t0.getTime()-t0.getTimezoneOffset()*6e4).toISOString().slice(0,10);
     var bs=d.querySelectorAll('.x-terms button');

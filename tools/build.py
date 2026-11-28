@@ -99,6 +99,7 @@ def nav_html():
     dor = [p for p in P_DOR if p['slug'] not in ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'postepowanie-podatkowe', 'odwolanie-od-decyzji', 'skarga-kasacyjna-nsa', 'egzekucja-administracyjna')]
     dor = dor[:1] + [BY_SLUG['doradca-podatkowy-siechnice']] + dor[1:]
     spory = [BY_SLUG[s] for s in ('kontrola-podatkowa', 'czynnosci-sprawdzajace', 'postepowanie-podatkowe', 'odwolanie-od-decyzji', 'skarga-kasacyjna-nsa', 'egzekucja-administracyjna')]
+    spory = spory + [{'slug': 'kalkulator-terminow', 'menu': 'Kalkulator terminów', 'menu_sub': 'ile masz czasu na odpowiedź'}]
     return ('<header class="site-header">\n  <div class="wrap nav">\n'
             '    <a href="/" class="nav-logo" aria-label="RKDP spółka doradztwa podatkowego – strona główna"><img src="/img/logo-rkdp.png" alt="RKDP spółka doradztwa podatkowego" width="183" height="54"></a>\n'
             '    <button class="menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>\n'
