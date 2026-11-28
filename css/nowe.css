@@ -187,3 +187,18 @@ a.x-kidp:hover span{color:var(--bronze)}
 .x-op-list .x-op-q:nth-last-child(-n+2){border-bottom:0}
 @media(max-width:900px){.x-op-grid{grid-template-columns:1fr}.x-op-side{position:static}}
 @media(max-width:640px){.x-op-list{grid-template-columns:1fr}.x-op-list .x-op-q:nth-last-child(2){border-bottom:1px solid var(--line)}}
+
+/* nagłówki sekcji wyrównane do lewej (strona główna) */
+.n-home .x-hd{text-align:left;margin-left:0;max-width:none}
+.n-home .x-hd p{margin-left:0}
+.n-home .n-price .n-hd{flex-direction:row;align-items:flex-end;justify-content:space-between;text-align:left}
+.n-home .n-price .n-big{text-align:left}
+.n-home .x-fr-l{text-align:left}
+/* cennik – 5 pozycji */
+.n-prs5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.n-prs5 .n-pr b{font-size:clamp(32px,3.1vw,50px)}
+.n-prs5 .n-pr b.n-pr-txt{font-size:clamp(26px,2.3vw,36px);line-height:1.38}
+@media(max-width:1100px) and (min-width:641px){.n-prs5{grid-template-columns:repeat(3,minmax(0,1fr))}.n-prs5 .n-pr:nth-child(4){padding-left:0}.n-prs5 .n-pr:nth-child(4)::before{display:none}.n-prs5 .n-pr:nth-child(n+4){border-top:1px solid var(--line)}}
+.n-prs5 .n-pr small{min-height:2.7em;letter-spacing:.1em;line-height:1.35}
+@media(max-width:640px){.n-prs5 .n-pr small{min-height:0}}
+.f-stack{display:flex;flex-direction:column;gap:28px}

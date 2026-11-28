@@ -61,4 +61,18 @@
  .n-ros{opacity:.35!important}.n-wav{opacity:.3!important}
  .n-prs.m-track>*{flex-basis:100%!important}
  .n-prs.m-track .n-pr+.n-pr::before{display:none!important}
+ /* mniejsze przyciski WhatsApp/telefon */
+ .fab-stack{right:10px!important;bottom:10px!important;gap:8px!important}
+ .fab{height:44px!important;padding:0 10px!important}
+ .fab svg{width:22px!important}
+ /* stopka: rozwijane grupy */
+ body .footer.footer nav{gap:0!important}
+ body .footer.footer nav .k{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 0;margin:0!important}
+ body .footer.footer nav .k::after{content:"";width:8px;height:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+ body .footer.footer nav.f-open .k::after{transform:translateY(2px) rotate(-135deg)}
+ body .footer.footer nav.f-acc a{display:none}
+ body .footer.footer nav.f-acc.f-open a{display:block;padding:9px 0}
+ body .footer.footer .footer-grid{gap:4px!important}
+ body .footer.footer .footer-brand{margin-bottom:24px!important}
+ body .footer.footer .f-stack{gap:0!important;align-items:center}
 }

@@ -20,4 +20,9 @@
     nav.querySelector('.m-prev').onclick=function(){go(idx()-1)};nav.querySelector('.m-next').onclick=function(){go(idx()+1)};
     track.addEventListener('scroll',function(){clearTimeout(track._t);track._t=setTimeout(upd,60)},{passive:true});upd()}
   ['.n-prs','.price-grid','.related .cards','.prose .facts'].forEach(function(s){[].forEach.call(d.querySelectorAll(s),carousel)});
+  // stopka: rozwijane grupy linków
+  [].forEach.call(d.querySelectorAll('.footer nav'),function(n){var ks=n.querySelectorAll('.k');if(!ks.length)return;n.classList.add('f-acc');
+    [].forEach.call(ks,function(k){k.setAttribute('role','button');k.setAttribute('tabindex','0');k.setAttribute('aria-expanded','false');
+      function t(){var o=n.classList.toggle('f-open');[].forEach.call(ks,function(x){x.setAttribute('aria-expanded',o)})}
+      k.addEventListener('click',t);k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})})});
 })();

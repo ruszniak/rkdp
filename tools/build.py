@@ -126,7 +126,7 @@ def footer_html():
         <a class="x-fkidp" href="https://kidp.pl/doradca/15009" target="_blank" rel="noopener" aria-label="Michał Ruszniak – doradca podatkowy nr 15009 w Krajowej Izbie Doradców Podatkowych"><img src="/img/kidp-logo-ink.svg" alt="Krajowa Izba Doradców Podatkowych" width="307" height="238" loading="lazy"></a>
       </div>
       <nav aria-label="Doradztwo podatkowe"><span class="k">Doradztwo</span>{col(P_DOR)}</nav>
-      <nav aria-label="Księgowość"><span class="k">Księgowość</span>{col(P_KSI)}<span class="k" style="margin-top:14px">Okolice</span>{col(P_LOK)}</nav>
+      <div class="f-stack"><nav aria-label="Księgowość"><span class="k">Księgowość</span>{col(P_KSI)}</nav><nav aria-label="Okolice" class="f-lok"><span class="k">Okolice</span>{col(P_LOK)}</nav></div>
       <nav aria-label="Informacje"><span class="k">Informacje</span><a href="/zespol/">Zespół</a><a href="/cennik/">Cennik</a><a href="/kalkulator-terminow/">Kalkulator terminów</a><a href="https://share.google/NmuxQZlwzieY9TcN3" target="_blank" rel="noopener">Wizytówka Google</a><a href="/polityka-prywatnosci.html">RODO (Polityka prywatności)</a><a href="/aml.html">AML</a><a href="/dokumenty/procedura-sygnalisci-rkdp.pdf" target="_blank" rel="noopener">Sygnaliści</a><a href="/dokumenty/regulamin-umowy-do-31-12-2025.pdf" target="_blank" rel="noopener">Regulamin (umowy do 31.12.2025)</a><a href="#" data-zgoda-open>Ustawienia cookies</a></nav>
     </div>
     <div class="footer-bottom">
@@ -634,7 +634,7 @@ def update_index():
     cols = []
     for k, (name, pages) in enumerate(groups):
         items = ''.join(f'<li><a class="n-lk" href="{url(p["slug"])}"><b>{short.get(p["slug"], e(p["menu"]))}</b><i aria-hidden="true">→</i></a></li>' for p in pages)
-        cols.append(f'<div class="n-col"><h3 class="n-colh">{name}<span>{len(pages):02d}</span></h3><ul>{items}</ul></div>')
+        cols.append(f'<div class="n-col"><h3 class="n-colh">{name}</h3><ul>{items}</ul></div>')
     import json as _json
     data = [[name, p['menu'], short.get(p['slug'], p['menu']), p['tile'], url(p['slug'])] for name, pages in groups for p in pages]
     put('doradztwo', '<div class="n-cols">' + ''.join(cols) + '</div><script type="application/json" id="n-svc-data">' + _json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>')

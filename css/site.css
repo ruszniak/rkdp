@@ -399,3 +399,5 @@ html body.n-home,html body.n-sub{background:#F9F7F3}
 .footer-brand .x-fkidp:hover{opacity:1}
 .footer-brand .x-fkidp img{height:62px!important;width:auto!important;display:block!important;margin:0!important;opacity:1!important}
 @media(max-width:640px){.footer-brand .x-fkidp img{margin:0 auto!important}}
+
+.f-stack{display:flex;flex-direction:column;gap:24px}
