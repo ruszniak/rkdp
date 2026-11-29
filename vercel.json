@@ -1,22 +1,37 @@
 {
   "redirects": [
     {
-      "source": "/blog/wezwanie-do-wyjasnien-z-urzedu-skarbowego/?",
+      "source": "/blog/wezwanie-do-wyjasnien-z-urzedu-skarbowego",
       "destination": "/czynnosci-sprawdzajace/",
       "permanent": true
     },
     {
-      "source": "/blog/przekazanie-firmy-dzieciom/?",
+      "source": "/blog/wezwanie-do-wyjasnien-z-urzedu-skarbowego/",
+      "destination": "/czynnosci-sprawdzajace/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/przekazanie-firmy-dzieciom",
       "destination": "/firmy-rodzinne-sukcesja/",
       "permanent": true
     },
     {
-      "source": "/blog/ile-czasu-na-odwolanie-od-decyzji/?",
+      "source": "/blog/przekazanie-firmy-dzieciom/",
+      "destination": "/firmy-rodzinne-sukcesja/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ile-czasu-na-odwolanie-od-decyzji",
       "destination": "/odwolanie-od-decyzji/",
       "permanent": true
     },
     {
-      "source": "/blog/?",
+      "source": "/blog/ile-czasu-na-odwolanie-od-decyzji/",
+      "destination": "/odwolanie-od-decyzji/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
       "destination": "/",
       "permanent": true
     },
@@ -33,7 +48,20 @@
   ],
   "headers": [
     {
-      "source": "/stopki(/.*)?",
+      "source": "/stopki",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/stopki/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
