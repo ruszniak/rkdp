@@ -37,7 +37,7 @@
 @media (max-width:640px){.n-vband{min-height:520px;margin-left:10px;margin-right:10px}.n-vband .n-vbg::after{background:linear-gradient(180deg,rgba(22,19,16,.5) 0%,rgba(22,19,16,.88) 70%)}.n-vband-in{align-self:flex-end}}
 
 /* bez ruchu / oszczędzanie danych: zostaje ciemne tło */
-@media (prefers-reduced-motion:reduce){.n-vbg video{display:none}}
+
 /* hero: kilka ujęć na zmianę */
 .n-vplay video.n-vnext{z-index:1}
 .n-vplay::after{z-index:2}

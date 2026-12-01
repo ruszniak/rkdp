@@ -1,10 +1,10 @@
 /* Filmy w tle (Pexels, kopie w /video). Hero: 3 ujęcia Wrocławia na zmianę (Ostrów Tumski, katedra o zachodzie, Odra z lotu ptaka).
    Pas przed cennikiem: most Grunwaldzki. Na telefonie w hero tylko pierwsze ujęcie (mniejszy plik).
-   Wyłączone przy "ogranicz ruch" i oszczędzaniu danych. */
+   Wyłączone tylko przy oszczędzaniu danych. */
 (function(){
-  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // filmy grają także przy „ograniczaj ruch” (Windows: wyłączone efekty animacji) – są wyciszone i spokojne; pomijamy je tylko przy oszczędzaniu danych
   var sd=navigator.connection&&navigator.connection.saveData;
-  if(rm||sd)return;
+  if(sd)return;
   var small=Math.min(screen.width,innerWidth)<=820;
   function src(v){return small&&v.getAttribute('data-sm')?v.getAttribute('data-sm'):v.getAttribute('data-lg')}
   function load(v){if(!v.src){v.src=src(v);v.load()}}
