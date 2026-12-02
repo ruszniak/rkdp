@@ -79,7 +79,7 @@ def full(p):
                 f'style="color:{INK};text-decoration:none;">{e(p["email"])}</a>')
     rows.append(f'<span style="color:{BRONZE};font-weight:600;">W</span>&nbsp;&nbsp;<a href="{SITE}" '
                 f'style="color:{INK};text-decoration:none;">rkdp.pl</a>')
-    sub = (f'\n      <div style="font-size:11px;line-height:1.5;color:{MUTED};padding-top:2px;">{e(p["sub"])}</div>'
+    sub = (f'\n      <div style="font-size:11px;line-height:1.4;color:{MUTED};padding-top:1px;">{e(p["sub"])}</div>'
            if p.get("sub") else "")
     kidp = ""
     if p.get("kidp"):
@@ -89,10 +89,11 @@ def full(p):
     return f"""<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:{FONT};color:{INK};">
   <tr>
     <td style="padding:0 24px 0 0;vertical-align:top;border-right:2px solid {GOLD};">
-      <div style="font-size:13px;line-height:1.4;color:{TEXT};padding-bottom:6px;">{e(p.get("greeting", "Pozdrawiam serdecznie,"))}</div>
-      <div style="font-size:17px;font-weight:700;letter-spacing:-0.2px;line-height:1.2;color:{INK};">{e(p["name"])}</div>
-      <div style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:{BRONZE};padding-top:4px;">{e(p["title"])}</div>{sub}
-      <div style="font-size:12px;line-height:1.6;color:{TEXT};padding-top:8px;">
+      <div style="font-size:13px;line-height:1.4;color:{TEXT};padding-bottom:14px;">{e(p.get("greeting", "Pozdrawiam serdecznie,"))}</div>
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.3px;line-height:1.2;color:{INK};">{e(p["name"])}</div>
+      <div style="font-size:12px;line-height:1.4;color:{BRONZE};padding-top:3px;">{e(p["title"])}</div>{sub}
+      <div style="padding:12px 0 12px 0;"><div style="width:40px;height:2px;line-height:2px;font-size:1px;background:{GOLD};">&nbsp;</div></div>
+      <div style="font-size:12px;line-height:1.6;color:{TEXT};">
         {"<br>".join(rows)}
       </div>
       <div style="font-size:12px;line-height:1.4;padding-top:8px;"><a href="{BOOK}" style="color:{BRONZE};text-decoration:none;font-weight:700;">Umów konsultację podatkową &rarr;</a></div>
