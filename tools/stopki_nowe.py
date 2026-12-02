@@ -249,11 +249,30 @@ def block(sig_id, inner, label, note=""):
 """
 
 
+ARCHIWUM = ROOT / "tools" / "stopki_archiwum"
+
+
+def archived_blocks(pid):
+    """Zapisane wcześniejsze wersje głównych stopek (tools/stopki_archiwum/RRRR-MM-DD/) – nigdy nie giną."""
+    out = []
+    if not ARCHIWUM.exists():
+        return ""
+    for d in sorted((x for x in ARCHIWUM.iterdir() if x.is_dir()), reverse=True):
+        data = ".".join(reversed(d.name.split("-")))
+        for kind, label in (("full", "pełna"), ("short", "krótka (odpowiedzi)")):
+            f = d / f"{pid}-{kind}.html"
+            if f.exists():
+                out.append(block(f"sig-{pid}-arch-{d.name}-{kind}", f.read_text(encoding="utf-8"),
+                                 f"Wersja główna z {data} – {label}"))
+    return "".join(out)
+
+
 def content():
     nav = "".join(f'<a href="#p-{p["id"]}">{e(p.get("nav", p["name"]))}</a>' for p in base.PEOPLE)
     out = [f'<nav class="people">{nav}</nav>\n']
     for p in base.PEOPLE:
         out.append(f'\n  <section class="person" id="p-{p["id"]}">\n  <h2>{e(p["name"])}</h2>\n')
+        out.append(archived_blocks(p["id"]))
         if p["id"] == "ruszniak":
             out.append(block(f'sig-{p["id"]}-a-kidp', design_a(p, True), "Projekt A – jasna, z logo KIDP"))
             out.append(block(f'sig-{p["id"]}-a', design_a(p, False), "Projekt A – jasna, bez logo KIDP"))
@@ -274,7 +293,7 @@ if __name__ == "__main__":
     intro = """<body>
 <div class="wrap">
   <h1>Nowe stopki – wersja testowa</h1>
-  <p class="lead">Propozycje nowego wyglądu stopek. Obecne stopki są bez zmian na <a href="/stopki/" style="color:var(--bronze)">rkdp.pl/stopki</a>. Projekt A – jasny, z paskiem marki (logo RKDP i – u doradcy – logo KIDP). Projekt B – ciemna karta w stylu strony, z przyciskiem „Umów konsultację”.</p>
+  <p class="lead">Propozycje nowego wyglądu stopek. Przy każdej osobie najpierw są zapisane wersje stopek głównych (archiwum), potem nowe projekty. Obecne stopki są bez zmian na <a href="/stopki/" style="color:var(--bronze)">rkdp.pl/stopki</a>. Projekt A – jasny, z paskiem marki (logo RKDP i – u doradcy – logo KIDP). Projekt B – ciemna karta w stylu strony, z przyciskiem „Umów konsultację”.</p>
 
   """
     OUT.parent.mkdir(parents=True, exist_ok=True)
