@@ -62,7 +62,8 @@ def img(file, w, h, alt, extra=""):
             f'style="display:block;width:{w}px;height:{h}px;border:0;{extra}">')
 
 
-def full(p):
+def full_classic(p):
+    """Poprzedni układ (logo po prawej za pionową kreską) – zachowany w archiwum i do porównań."""
     e = html.escape
     rows = []
     sep = f' &nbsp;<span style="color:{LINE};">|</span>&nbsp; '
@@ -118,6 +119,44 @@ def full(p):
       {SECRECY}
     </td>
   </tr>
+</table>"""
+
+
+def _parts(p):
+    f = full_classic(p)
+    a = f.index('border-right:2px solid')
+    a = f.index('>', a) + 1
+    b = f.index('</td>', a)
+    left = f[a:b]
+    legal = f[f.index('<tr>\n    <td colspan="2" style="padding:18px'):f.rindex('</table>')]
+    g_end = left.index('</div>') + len('</div>')
+    line_at = left.index('<div style="padding:12px 0 12px 0;">')
+    return left[:g_end].strip(), left[g_end:line_at].strip(), left[line_at:].strip(), legal
+
+
+def full(p):
+    """Główna stopka (od 02.12.2026): logo w nagłówku, na wysokości imienia i nazwiska."""
+    g, head, rest, legal = _parts(p)
+    logo = (f'<a href="{SITE}" style="text-decoration:none;display:inline-block;">'
+            + img("stopka-logo.png", 130, 38, "RKDP spółka doradztwa podatkowego", "margin-left:auto;") + "</a>")
+    return f"""<table cellpadding="0" cellspacing="0" border="0" width="480" style="border-collapse:collapse;font-family:{FONT};color:{INK};width:480px;">
+  <tr>
+    <td colspan="2" style="padding:0;">{g}</td>
+  </tr>
+  <tr>
+    <td style="padding:0;vertical-align:top;">
+      {head}
+    </td>
+    <td align="right" style="padding:0 0 0 20px;vertical-align:top;text-align:right;width:130px;">
+      {logo}
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:0;">
+      {rest}
+    </td>
+  </tr>
+  {legal}
 </table>"""
 
 

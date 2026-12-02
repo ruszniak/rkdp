@@ -176,7 +176,7 @@ def design_b(p):
 
 # ---------- C i D: obecna stopka, inne położenie logo ----------
 def _main_parts(p):
-    f = base.full(p)
+    f = base.full_classic(p)
     a = f.index('border-right:2px solid')
     a = f.index('>', a) + 1
     b = f.index('</td>', a)
@@ -221,27 +221,8 @@ def design_c(p):
 
 
 def design_d(p):
-    """Propozycja: logo w nagłówku, na wysokości nazwiska – jak na papierze firmowym."""
-    g, head, rest, legal = _main_parts(p)
-    return f"""<table cellpadding="0" cellspacing="0" border="0" width="480" style="border-collapse:collapse;font-family:{FONT};color:{INK};width:480px;">
-  <tr>
-    <td colspan="2" style="padding:0;">{g}</td>
-  </tr>
-  <tr>
-    <td style="padding:0;vertical-align:top;">
-      {head}
-    </td>
-    <td align="right" style="padding:0 0 0 20px;vertical-align:top;text-align:right;width:130px;">
-      {_logo(130, 38)}
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" style="padding:0;">
-      {rest}
-    </td>
-  </tr>
-  {legal}
-</table>"""
+    """Propozycja D – od 02.12.2026 to jest główna stopka."""
+    return base.full(p)
 
 
 def block(sig_id, inner, label, note=""):
@@ -288,7 +269,7 @@ def content():
         else:
             out.append(block(f'sig-{p["id"]}-a', design_a(p, False), "Projekt A – jasna"))
         out.append(block(f'sig-{p["id"]}-c', design_c(p), "Wariant C – obecna stopka, logo pod adresem kancelarii"))
-        out.append(block(f'sig-{p["id"]}-d', design_d(p), "Wariant D – obecna stopka, logo w nagłówku obok nazwiska (propozycja)"))
+        out.append(block(f'sig-{p["id"]}-d', design_d(p), "Wariant D – logo w nagłówku (obecnie główna stopka)"))
         out.append(block(f'sig-{p["id"]}-b', design_b(p), "Projekt B – ciemna karta (bez KIDP)"))
         out.append("  </section>\n")
     out.append("\n  ")
