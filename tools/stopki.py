@@ -109,12 +109,12 @@ def full(p):
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="padding:10px 0 0 0;font-size:10px;line-height:1.5;color:{FINE};width:560px;max-width:560px;">
+    <td colspan="2" style="padding:10px 0 0 0;font-size:9px;line-height:1.55;color:{FINE};width:560px;max-width:560px;">
       {LEGAL}
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="padding:8px 0 0 0;font-size:10px;line-height:1.5;color:{FINE};width:560px;max-width:560px;">
+    <td colspan="2" style="padding:6px 0 0 0;font-size:9px;line-height:1.55;color:{FINE};width:560px;max-width:560px;">
       {SECRECY}
     </td>
   </tr>
