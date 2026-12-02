@@ -15,7 +15,7 @@ PAGE = ROOT / "stopki" / "index.html"
 IMG = "https://raw.githubusercontent.com/ruszniak/rkdp/main/img/"
 SITE = "https://www.rkdp.pl"
 BOOK = "https://www.rkdp.pl/#termin"
-MAPS = "https://share.google/NmuxQZlwzieY9TcN3"
+MAPS = "https://share.google/HB3UjwwB2j1Pz7IOu"
 WHATSAPP = "https://wa.me/48883643565"
 KIDP_15009 = "https://kidp.pl/doradca/15009"
 
