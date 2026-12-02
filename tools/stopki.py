@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Generator stopek mailowych RKDP (strona rkdp.pl/stopki – ukryta przed wyszukiwarkami).
+
+Uruchom:  python3 tools/stopki.py
+Podmienia w stopki/index.html listę osób i wszystkie stopki (od <nav class="people"> do „Jak wstawić”).
+Zmiana danych osoby = edycja listy PEOPLE poniżej i ponowne uruchomienie.
+"""
+from pathlib import Path
+import html
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = ROOT / "stopki" / "index.html"
+
+IMG = "https://raw.githubusercontent.com/ruszniak/rkdp/main/img/"
+SITE = "https://www.rkdp.pl"
+BOOK = "https://www.rkdp.pl/#termin"
+MAPS = "https://share.google/NmuxQZlwzieY9TcN3"
+WHATSAPP = "https://wa.me/48883643565"
+KIDP_15009 = "https://kidp.pl/doradca/15009"
+
+INK, TEXT, MUTED, FINE = "#1D1A16", "#4A433B", "#6A6157", "#8A8177"
+BRONZE, GOLD, LINE = "#7A5A37", "#D9B98E", "#E3D9CA"
+FONT = "Montserrat,Arial,Helvetica,sans-serif"
+
+PEOPLE = [
+    dict(id="ruszniak", name="Michał Ruszniak", title="Doradca podatkowy", short="doradca podatkowy",
+         sub="Nr wpisu na listę doradców podatkowych: 15009",
+         phone="+48 883 643 565", whatsapp=True, email="kancelaria@rkdp.pl", kidp=True),
+    dict(id="jcwynar", name="Jakub Cwynar", title="Specjalista ds. księgowości", short="specjalista ds. księgowości",
+         phone="+48 608 094 642", email="jakub.cwynar@rkdp.pl"),
+    dict(id="piechota", name="Natalia Piechota", title="Asystentka doradcy podatkowego",
+         short="asystentka doradcy podatkowego", phone="", email="natalia.piechota@rkdp.pl"),
+    dict(id="pcwynar", name="Patrycja Cwynar", title="Specjalistka ds. księgowości", short="specjalistka ds. księgowości",
+         phone="+48 570 756 975", email="patrycja.cwynar@rkdp.pl"),
+    dict(id="gliga", name="Weronika Gliga", title="Księgowa", short="księgowa",
+         phone="+48 663 366 546", email="weronika.rzepkowska@m2tax.pl"),
+    dict(id="krysiewicz", name="Małgorzata Krysiewicz", title="Specjalista ds. kadr i płac",
+         short="specjalista ds. kadr i płac", phone="+48 607 881 353", email="gosia.krysiewicz@m2tax.pl"),
+    dict(id="kancelaria", name="Zespół Kancelarii", title="Doradztwo podatkowe · Księgowość", short=None,
+         phone="+48 883 643 565", whatsapp=True, email="kancelaria@rkdp.pl", greeting="Pozdrawiamy serdecznie,",
+         nav="Kancelaria (ogólna)"),
+]
+
+LEGAL = ("RKDP spółka doradztwa podatkowego spółka z ograniczoną odpowiedzialnością z siedzibą w Ozorzycach, "
+         "ul. Czereśniowa 28d, 55-010 Ozorzyce, zarejestrowana w Rejestrze Przedsiębiorców prowadzonym przez Sąd Rejonowy "
+         "dla Wrocławia-Fabrycznej we Wrocławiu, VI Wydział Gospodarczy Krajowego Rejestru Sądowego, pod numerem "
+         "KRS 0000812185; kapitał zakładowy 50.000,00 zł, pokryty w całości; REGON 384812329, NIP 8992871126. "
+         "Podmiot wpisany do rejestru osób prawnych uprawnionych do świadczenia usług doradztwa podatkowego pod numerem 855.")
+SECRECY = ("Wiadomość może zawierać informacje objęte tajemnicą doradcy podatkowego. Jeżeli nie jest Pan/Pani jej adresatem, "
+           "prosimy o poinformowanie nadawcy i usunięcie wiadomości. Informacje o przetwarzaniu danych osobowych: "
+           f'<a href="{SITE}/polityka-prywatnosci.html" style="color:{BRONZE};">rkdp.pl/polityka-prywatnosci</a>.')
+
+
+def tel(p):
+    return "tel:" + p.replace(" ", "")
+
+
+def img(file, w, h, alt, extra=""):
+    src = IMG + file
+    return (f'<img src="{src}" data-abs="{src}" width="{w}" height="{h}" alt="{alt}" '
+            f'style="display:block;width:{w}px;height:{h}px;border:0;{extra}">')
+
+
+def full(p):
+    e = html.escape
+    rows = []
+    if p["phone"]:
+        wa = (f' &nbsp;<span style="color:{LINE};">|</span>&nbsp; <a href="{WHATSAPP}" style="color:{BRONZE};'
+              f'text-decoration:none;font-weight:600;">WhatsApp</a>') if p.get("whatsapp") else ""
+        rows.append(f'<span style="color:{BRONZE};font-weight:600;">T</span>&nbsp;&nbsp;<a href="{tel(p["phone"])}" '
+                    f'style="color:{INK};text-decoration:none;font-weight:600;">{e(p["phone"])}</a>{wa}')
+    rows.append(f'<span style="color:{BRONZE};font-weight:600;">E</span>&nbsp;&nbsp;<a href="mailto:{p["email"]}" '
+                f'style="color:{INK};text-decoration:none;">{e(p["email"])}</a>')
+    rows.append(f'<span style="color:{BRONZE};font-weight:600;">W</span>&nbsp;&nbsp;<a href="{SITE}" '
+                f'style="color:{INK};text-decoration:none;">rkdp.pl</a>')
+    sub = (f'\n      <div style="font-size:11px;line-height:1.5;color:{MUTED};padding-top:2px;">{e(p["sub"])}</div>'
+           if p.get("sub") else "")
+    kidp = ""
+    if p.get("kidp"):
+        kidp = (f'\n      <a href="{KIDP_15009}" target="_blank" style="text-decoration:none;display:block;padding-top:16px;">'
+                + img("stopka-kidp.png", 62, 48, "Krajowa Izba Doradców Podatkowych – doradca podatkowy nr 15009",
+                      "margin:0 auto;") + "</a>")
+    return f"""<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:{FONT};color:{INK};">
+  <tr>
+    <td style="padding:0 24px 0 0;vertical-align:top;border-right:2px solid {GOLD};">
+      <div style="font-size:13px;line-height:1.4;color:{TEXT};padding-bottom:6px;">{e(p.get("greeting", "Pozdrawiam serdecznie,"))}</div>
+      <div style="font-size:19px;font-weight:700;letter-spacing:-0.3px;line-height:1.2;color:{INK};">{e(p["name"])}</div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:{BRONZE};padding-top:4px;">{e(p["title"])}</div>{sub}
+      <div style="font-size:13px;line-height:1.7;color:{TEXT};padding-top:10px;">
+        {"<br>".join(rows)}
+      </div>
+      <div style="font-size:13px;line-height:1.4;padding-top:10px;"><a href="{BOOK}" style="color:{BRONZE};text-decoration:none;font-weight:700;">Umów konsultację podatkową &rarr;</a></div>
+      <div style="font-size:12px;line-height:1.6;color:{MUTED};padding-top:8px;white-space:nowrap;"><strong style="color:{INK};font-weight:600;">Kancelaria:</strong> <a href="{MAPS}" target="_blank" style="color:{MUTED};text-decoration:none;">ul. Beaty Artemskiej 11/44, 52-234 Wrocław</a></div>
+    </td>
+    <td align="center" style="padding:0 0 0 24px;vertical-align:middle;text-align:center;">
+      <a href="{SITE}" style="text-decoration:none;display:block;">{img("stopka-logo.png", 170, 50, "RKDP spółka doradztwa podatkowego", "margin:0 auto;")}</a>{kidp}
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:18px 0 0 0;">
+      <div style="border-top:1px solid {LINE};width:560px;max-width:100%;height:1px;line-height:1px;font-size:1px;">&nbsp;</div>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:10px 0 0 0;font-size:10px;line-height:1.5;color:{FINE};width:560px;max-width:560px;">
+      {LEGAL}
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:8px 0 0 0;font-size:10px;line-height:1.5;color:{FINE};width:560px;max-width:560px;">
+      {SECRECY}
+    </td>
+  </tr>
+</table>"""
+
+
+def short(p):
+    e = html.escape
+    first = (f'<a href="{tel(p["phone"])}" style="color:{INK};text-decoration:none;">{e(p["phone"])}</a>' if p["phone"]
+             else f'<a href="mailto:{p["email"]}" style="color:{INK};text-decoration:none;">{e(p["email"])}</a>')
+    return f"""<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:{FONT};">
+  <tr>
+    <td style="padding:0 0 0 14px;border-left:2px solid {GOLD};font-size:13px;line-height:1.6;color:{TEXT};">
+      <span style="color:{TEXT};">Pozdrawiam serdecznie,</span><br>
+      <strong style="color:{INK};font-size:14px;">{e(p["name"])}</strong> · <span style="color:{BRONZE};">{e(p["short"])}</span><br>
+      {first} · <a href="{SITE}" style="color:{BRONZE};text-decoration:none;font-weight:600;">RKDP · rkdp.pl</a>
+    </td>
+  </tr>
+</table>"""
+
+
+def block(sig_id, inner, label):
+    return f"""  <h3>{label}</h3>
+  <div class="preview" id="{sig_id}">
+{inner}
+  </div>
+  <div class="actions">
+    <button data-copy="{sig_id}">Kopiuj stopkę</button>
+    <button class="alt" data-code="{sig_id}">Kopiuj kod HTML</button>
+    <span class="ok" id="ok-{sig_id}"></span>
+  </div>
+"""
+
+
+def body():
+    nav = "".join(f'<a href="#p-{p["id"]}">{html.escape(p.get("nav", p["name"]))}</a>' for p in PEOPLE)
+    out = [f'<nav class="people">{nav}</nav>\n']
+    for p in PEOPLE:
+        out.append(f'\n  <section class="person" id="p-{p["id"]}">\n  <h2>{html.escape(p["name"])}</h2>\n')
+        out.append(block(f'sig-{p["id"]}-full', full(p), "Pełna stopka"))
+        if p.get("short"):
+            out.append(block(f'sig-{p["id"]}-short', short(p), "Krótka stopka (odpowiedzi)"))
+        out.append("  </section>\n")
+    out.append("\n  ")
+    return "".join(out)
+
+
+if __name__ == "__main__":
+    s = PAGE.read_text(encoding="utf-8")
+    a = s.index('<nav class="people">')
+    b = s.index("<h2>Jak wstawić</h2>")
+    s = s[:a] + body() + s[b:]
+    PAGE.write_text(s, encoding="utf-8")
+    print("OK:", PAGE)
