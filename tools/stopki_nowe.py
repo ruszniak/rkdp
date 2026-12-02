@@ -46,9 +46,7 @@ def img(file, w, h, alt):
 
 
 def role(p):
-    if p["id"] == "ruszniak":
-        return "Doradca podatkowy nr 15009"
-    return p["title"][0] + p["title"][1:]
+    return p["title"]
 
 
 def legal(color_link=BRONZE):
@@ -62,6 +60,12 @@ def legal(color_link=BRONZE):
 def greeting(p):
     return (f'<tr><td style="padding:0 0 14px 0;font-size:13px;line-height:1.4;color:{TEXT};">'
             f'{e(p.get("greeting", "Pozdrawiam serdecznie,"))}</td></tr>')
+
+
+def sub_a(p):
+    if not p.get("sub"):
+        return ""
+    return f'\n      <div style="font-size:11px;line-height:1.4;color:{MUTED};padding-top:1px;">{e(p["sub"])}</div>'
 
 
 # ---------- A: jasna, redakcyjna, z KIDP ----------
@@ -86,7 +90,7 @@ def design_a(p, kidp):
   <tr>
     <td style="padding:0;">
       <div style="font-size:17px;font-weight:700;letter-spacing:-0.3px;line-height:1.2;color:{INK};">{e(p["name"])}</div>
-      <div style="font-size:12px;line-height:1.4;color:{BRONZE};padding-top:3px;">{e(role(p))}</div>
+      <div style="font-size:12px;line-height:1.4;color:{BRONZE};padding-top:3px;">{e(role(p))}</div>{sub_a(p)}
     </td>
   </tr>
   <tr>
@@ -140,7 +144,7 @@ def design_b(p):
               <tr>
                 <td style="vertical-align:top;">
                   <div style="font-size:17px;font-weight:700;letter-spacing:-0.3px;line-height:1.2;color:{CREAM};">{e(p["name"])}</div>
-                  <div style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:{GOLD};padding-top:5px;">{e(role(p))}</div>
+                  <div style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:{GOLD};padding-top:5px;">{e(role(p))}</div>{('<div style="font-size:11px;color:' + CREAM_MUTED + ';padding-top:3px;">' + e(p["sub"]) + '</div>') if p.get("sub") else ""}
                 </td>
                 <td align="right" style="vertical-align:top;text-align:right;">
                   <a href="{SITE}" style="text-decoration:none;display:inline-block;">{img("stopka-logo.png", 122, 36, "RKDP spółka doradztwa podatkowego")}</a>
