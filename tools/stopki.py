@@ -26,7 +26,7 @@ FONT = "Montserrat,Arial,Helvetica,sans-serif"
 PEOPLE = [
     dict(id="ruszniak", name="Michał Ruszniak", title="Doradca podatkowy", short="doradca podatkowy",
          sub="nr wpisu 15009",
-         phone="+48 883 643 565", whatsapp=True, email="kancelaria@rkdp.pl", kidp=False),
+         phone="+48 883 643 565", whatsapp=True, email="michal.ruszniak@rkdp.pl", kidp=False),
     dict(id="jcwynar", name="Jakub Cwynar", title="Specjalista ds. księgowości", short="specjalista ds. księgowości",
          phone="+48 608 094 642", email="jakub.cwynar@rkdp.pl"),
     dict(id="piechota", name="Natalia Piechota", title="Asystentka doradcy podatkowego",
@@ -98,7 +98,7 @@ def full_classic(p):
         {"<br>".join(rows)}
       </div>
       <div style="font-size:12px;line-height:1.4;padding-top:8px;"><a href="{BOOK}" style="color:{BRONZE};text-decoration:none;font-weight:700;">Umów konsultację podatkową &rarr;</a></div>
-      <div style="font-size:11px;line-height:1.6;color:{MUTED};padding-top:6px;white-space:nowrap;"><strong style="color:{INK};font-weight:600;">Kancelaria:</strong> <a href="{MAPS}" target="_blank" style="color:{MUTED};text-decoration:none;">ul. Beaty Artemskiej 11/44, 52-234 Wrocław</a></div>
+      <div style="font-size:11px;line-height:1.6;color:{MUTED};padding-top:6px;white-space:nowrap;"><strong style="color:{INK};font-weight:600;">Kancelaria:</strong> <a href="{MAPS}" target="_blank" style="color:{MUTED};text-decoration:none;">ul. Beaty Artemskiej 11/44, 52-234 Wrocław</a>{"" if p["email"] == "kancelaria@rkdp.pl" else f' &nbsp;<span style="color:{GOLD};">|</span>&nbsp; <a href="mailto:kancelaria@rkdp.pl" style="color:{MUTED};text-decoration:none;">kancelaria@rkdp.pl</a>'}</div>
     </td>
     <td align="right" width="200" style="width:200px;padding:0 0 0 24px;vertical-align:middle;text-align:right;">
       <a href="{SITE}" style="text-decoration:none;display:block;">{img("stopka-logo.png", 150, 44, "RKDP spółka doradztwa podatkowego", "margin-left:auto;")}</a>{kidp}
