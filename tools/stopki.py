@@ -64,11 +64,16 @@ def img(file, w, h, alt, extra=""):
 def full(p):
     e = html.escape
     rows = []
+    sep = f' &nbsp;<span style="color:{LINE};">|</span>&nbsp; '
     if p["phone"]:
-        wa = (f' &nbsp;<span style="color:{LINE};">|</span>&nbsp; <a href="{WHATSAPP}" style="color:{BRONZE};'
-              f'text-decoration:none;font-weight:600;">WhatsApp</a>') if p.get("whatsapp") else ""
+        wa_url = "https://wa.me/" + p["phone"].replace(" ", "").lstrip("+")
+        wa = (f'{sep}<a href="{wa_url}" style="color:{BRONZE};'
+              f'text-decoration:none;font-weight:600;">WhatsApp</a>')
         rows.append(f'<span style="color:{BRONZE};font-weight:600;">T</span>&nbsp;&nbsp;<a href="{tel(p["phone"])}" '
                     f'style="color:{INK};text-decoration:none;font-weight:600;">{e(p["phone"])}</a>{wa}')
+    else:
+        rows.append(f'<span style="color:{BRONZE};font-weight:600;">T</span>&nbsp;&nbsp;<a href="{WHATSAPP}" '
+                    f'style="color:{BRONZE};text-decoration:none;font-weight:600;">WhatsApp kancelarii</a>')
     rows.append(f'<span style="color:{BRONZE};font-weight:600;">E</span>&nbsp;&nbsp;<a href="mailto:{p["email"]}" '
                 f'style="color:{INK};text-decoration:none;">{e(p["email"])}</a>')
     rows.append(f'<span style="color:{BRONZE};font-weight:600;">W</span>&nbsp;&nbsp;<a href="{SITE}" '
