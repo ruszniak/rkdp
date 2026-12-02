@@ -71,7 +71,7 @@ def full(p):
         wa = (f'{sep}<a href="{wa_url}" style="color:{BRONZE};'
               f'text-decoration:none;font-weight:600;">WhatsApp</a>')
         rows.append(f'<span style="color:{BRONZE};font-weight:600;">T</span>&nbsp;&nbsp;<a href="{tel(p["phone"])}" '
-                    f'style="color:{INK};text-decoration:none;font-weight:600;">{e(p["phone"])}</a>{wa}')
+                    f'style="color:{INK};text-decoration:none;">{e(p["phone"])}</a>{wa}')
     else:
         rows.append(f'<span style="color:{BRONZE};font-weight:600;">T</span>&nbsp;&nbsp;<a href="{WHATSAPP}" '
                     f'style="color:{BRONZE};text-decoration:none;font-weight:600;">WhatsApp kancelarii</a>')
@@ -84,22 +84,22 @@ def full(p):
     kidp = ""
     if p.get("kidp"):
         kidp = (f'\n      <a href="{KIDP_15009}" target="_blank" style="text-decoration:none;display:block;padding-top:16px;">'
-                + img("stopka-kidp.png", 62, 48, "Krajowa Izba Doradców Podatkowych – doradca podatkowy nr 15009",
+                + img("stopka-kidp.png", 52, 40, "Krajowa Izba Doradców Podatkowych – doradca podatkowy nr 15009",
                       "margin:0 auto;") + "</a>")
     return f"""<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:{FONT};color:{INK};">
   <tr>
     <td style="padding:0 24px 0 0;vertical-align:top;border-right:2px solid {GOLD};">
       <div style="font-size:13px;line-height:1.4;color:{TEXT};padding-bottom:6px;">{e(p.get("greeting", "Pozdrawiam serdecznie,"))}</div>
-      <div style="font-size:19px;font-weight:700;letter-spacing:-0.3px;line-height:1.2;color:{INK};">{e(p["name"])}</div>
-      <div style="font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:{BRONZE};padding-top:4px;">{e(p["title"])}</div>{sub}
-      <div style="font-size:13px;line-height:1.7;color:{TEXT};padding-top:10px;">
+      <div style="font-size:17px;font-weight:700;letter-spacing:-0.2px;line-height:1.2;color:{INK};">{e(p["name"])}</div>
+      <div style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:{BRONZE};padding-top:4px;">{e(p["title"])}</div>{sub}
+      <div style="font-size:12px;line-height:1.6;color:{TEXT};padding-top:8px;">
         {"<br>".join(rows)}
       </div>
-      <div style="font-size:13px;line-height:1.4;padding-top:10px;"><a href="{BOOK}" style="color:{BRONZE};text-decoration:none;font-weight:700;">Umów konsultację podatkową &rarr;</a></div>
-      <div style="font-size:12px;line-height:1.6;color:{MUTED};padding-top:8px;white-space:nowrap;"><strong style="color:{INK};font-weight:600;">Kancelaria:</strong> <a href="{MAPS}" target="_blank" style="color:{MUTED};text-decoration:none;">ul. Beaty Artemskiej 11/44, 52-234 Wrocław</a></div>
+      <div style="font-size:12px;line-height:1.4;padding-top:8px;"><a href="{BOOK}" style="color:{BRONZE};text-decoration:none;font-weight:700;">Umów konsultację podatkową &rarr;</a></div>
+      <div style="font-size:11px;line-height:1.6;color:{MUTED};padding-top:6px;white-space:nowrap;"><strong style="color:{INK};font-weight:600;">Kancelaria:</strong> <a href="{MAPS}" target="_blank" style="color:{MUTED};text-decoration:none;">ul. Beaty Artemskiej 11/44, 52-234 Wrocław</a></div>
     </td>
     <td align="center" style="padding:0 0 0 24px;vertical-align:middle;text-align:center;">
-      <a href="{SITE}" style="text-decoration:none;display:block;">{img("stopka-logo.png", 170, 50, "RKDP spółka doradztwa podatkowego", "margin:0 auto;")}</a>{kidp}
+      <a href="{SITE}" style="text-decoration:none;display:block;">{img("stopka-logo.png", 150, 44, "RKDP spółka doradztwa podatkowego", "margin:0 auto;")}</a>{kidp}
     </td>
   </tr>
   <tr>
