@@ -196,15 +196,24 @@ def _logo(w, h):
 
 
 def design_c(p):
-    """Jedna kolumna, logo pod linijką „Kancelaria”."""
+    """Jedna kolumna; na dole logo | złota kreska | „Umów konsultację podatkową”."""
     g, head, rest, legal = _main_parts(p)
+    import re
+    rest = re.sub(r'\s*<div style="font-size:12px;line-height:1.4;padding-top:8px;"><a href="[^"]*"[^>]*>Umów konsultację podatkową &rarr;</a></div>', "", rest)
     return f"""<table cellpadding="0" cellspacing="0" border="0" width="480" style="border-collapse:collapse;font-family:{FONT};color:{INK};width:480px;">
   <tr>
     <td style="padding:0;vertical-align:top;">
       {g}
       {head}
       {rest}
-      <div style="padding-top:16px;">{_logo(130, 38)}</div>
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:16px;">
+        <tr>
+          <td style="padding:0 20px 0 0;vertical-align:middle;">{_logo(130, 38)}</td>
+          <td style="padding:6px 0 6px 20px;vertical-align:middle;border-left:2px solid {GOLD};font-size:12px;line-height:1.4;white-space:nowrap;">
+            <a href="{BOOK}" style="color:{BRONZE};text-decoration:none;font-weight:700;">Umów konsultację podatkową &rarr;</a>
+          </td>
+        </tr>
+      </table>
     </td>
   </tr>
   {legal}
