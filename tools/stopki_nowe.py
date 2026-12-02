@@ -174,6 +174,67 @@ def design_b(p):
 </table>"""
 
 
+# ---------- C i D: obecna stopka, inne położenie logo ----------
+def _main_parts(p):
+    f = base.full(p)
+    a = f.index('border-right:2px solid')
+    a = f.index('>', a) + 1
+    b = f.index('</td>', a)
+    left = f[a:b]
+    legal_start = f.index('<tr>\n    <td colspan="2" style="padding:18px')
+    legal = f[legal_start:f.rindex('</table>')]
+    g_end = left.index('</div>') + len('</div>')
+    greeting_html = left[:g_end].strip()
+    line_at = left.index('<div style="padding:12px 0 12px 0;">')
+    head = left[g_end:line_at].strip()
+    rest = left[line_at:].strip()
+    return greeting_html, head, rest, legal
+
+
+def _logo(w, h):
+    return f'<a href="{SITE}" style="text-decoration:none;display:inline-block;">{img("stopka-logo.png", w, h, "RKDP spółka doradztwa podatkowego")}</a>'
+
+
+def design_c(p):
+    """Jedna kolumna, logo pod linijką „Kancelaria”."""
+    g, head, rest, legal = _main_parts(p)
+    return f"""<table cellpadding="0" cellspacing="0" border="0" width="480" style="border-collapse:collapse;font-family:{FONT};color:{INK};width:480px;">
+  <tr>
+    <td style="padding:0;vertical-align:top;">
+      {g}
+      {head}
+      {rest}
+      <div style="padding-top:16px;">{_logo(130, 38)}</div>
+    </td>
+  </tr>
+  {legal}
+</table>"""
+
+
+def design_d(p):
+    """Propozycja: logo w nagłówku, na wysokości nazwiska – jak na papierze firmowym."""
+    g, head, rest, legal = _main_parts(p)
+    return f"""<table cellpadding="0" cellspacing="0" border="0" width="480" style="border-collapse:collapse;font-family:{FONT};color:{INK};width:480px;">
+  <tr>
+    <td colspan="2" style="padding:0;">{g}</td>
+  </tr>
+  <tr>
+    <td style="padding:0;vertical-align:top;">
+      {head}
+    </td>
+    <td align="right" style="padding:0 0 0 20px;vertical-align:top;text-align:right;width:130px;">
+      {_logo(130, 38)}
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" style="padding:0;">
+      {rest}
+    </td>
+  </tr>
+  {legal}
+</table>"""
+
+
 def block(sig_id, inner, label, note=""):
     n = f'\n  <p class="note">{note}</p>' if note else ""
     return f"""  <h3>{label}</h3>{n}
@@ -198,6 +259,8 @@ def content():
             out.append(block(f'sig-{p["id"]}-a', design_a(p, False), "Projekt A – jasna, bez logo KIDP"))
         else:
             out.append(block(f'sig-{p["id"]}-a', design_a(p, False), "Projekt A – jasna"))
+        out.append(block(f'sig-{p["id"]}-c', design_c(p), "Wariant C – obecna stopka, logo pod adresem kancelarii"))
+        out.append(block(f'sig-{p["id"]}-d', design_d(p), "Wariant D – obecna stopka, logo w nagłówku obok nazwiska (propozycja)"))
         out.append(block(f'sig-{p["id"]}-b', design_b(p), "Projekt B – ciemna karta (bez KIDP)"))
         out.append("  </section>\n")
     out.append("\n  ")
