@@ -25,7 +25,6 @@ FONT = "Montserrat,Arial,Helvetica,sans-serif"
 
 PEOPLE = [
     dict(id="ruszniak", name="Michał Ruszniak", title="Doradca podatkowy", short="doradca podatkowy",
-         sub="Nr wpisu na listę doradców podatkowych: 15009",
          phone="+48 883 643 565", whatsapp=True, email="kancelaria@rkdp.pl", kidp=True),
     dict(id="jcwynar", name="Jakub Cwynar", title="Specjalista ds. księgowości", short="specjalista ds. księgowości",
          phone="+48 608 094 642", email="jakub.cwynar@rkdp.pl"),
