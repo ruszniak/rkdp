@@ -85,10 +85,10 @@ def full(p):
     if p.get("kidp"):
         kidp = (f'\n      <a href="{KIDP_15009}" target="_blank" style="text-decoration:none;display:block;padding-top:16px;">'
                 + img("stopka-kidp.png", 52, 40, "Krajowa Izba Doradców Podatkowych – doradca podatkowy nr 15009",
-                      "margin:0 auto;") + "</a>")
-    return f"""<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:{FONT};color:{INK};">
+                      "") + "</a>")
+    return f"""<table cellpadding="0" cellspacing="0" border="0" width="660" style="border-collapse:collapse;font-family:{FONT};color:{INK};width:660px;max-width:100%;">
   <tr>
-    <td style="padding:0 24px 0 0;vertical-align:top;border-right:2px solid {GOLD};">
+    <td style="padding:0 24px 0 0;vertical-align:top;border-right:2px solid {GOLD};white-space:nowrap;">
       <div style="font-size:13px;line-height:1.4;color:{TEXT};padding-bottom:14px;">{e(p.get("greeting", "Pozdrawiam serdecznie,"))}</div>
       <div style="font-size:17px;font-weight:700;letter-spacing:-0.3px;line-height:1.2;color:{INK};">{e(p["name"])}</div>
       <div style="font-size:12px;line-height:1.4;color:{BRONZE};padding-top:3px;">{e(p["title"])}</div>{sub}
@@ -99,22 +99,22 @@ def full(p):
       <div style="font-size:12px;line-height:1.4;padding-top:8px;"><a href="{BOOK}" style="color:{BRONZE};text-decoration:none;font-weight:700;">Umów konsultację podatkową &rarr;</a></div>
       <div style="font-size:11px;line-height:1.6;color:{MUTED};padding-top:6px;white-space:nowrap;"><strong style="color:{INK};font-weight:600;">Kancelaria:</strong> <a href="{MAPS}" target="_blank" style="color:{MUTED};text-decoration:none;">ul. Beaty Artemskiej 11/44, 52-234 Wrocław</a></div>
     </td>
-    <td align="center" style="padding:0 0 0 24px;vertical-align:middle;text-align:center;">
-      <a href="{SITE}" style="text-decoration:none;display:block;">{img("stopka-logo.png", 150, 44, "RKDP spółka doradztwa podatkowego", "margin:0 auto;")}</a>{kidp}
+    <td align="left" width="100%" style="padding:0 0 0 28px;vertical-align:middle;text-align:left;width:100%;">
+      <a href="{SITE}" style="text-decoration:none;display:block;">{img("stopka-logo.png", 150, 44, "RKDP spółka doradztwa podatkowego", "")}</a>{kidp}
     </td>
   </tr>
   <tr>
     <td colspan="2" style="padding:18px 0 0 0;">
-      <div style="border-top:1px solid {LINE};width:560px;max-width:100%;height:1px;line-height:1px;font-size:1px;">&nbsp;</div>
+      <div style="border-top:1px solid {LINE};width:100%;height:1px;line-height:1px;font-size:1px;">&nbsp;</div>
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="padding:10px 0 0 0;font-size:9px;line-height:1.55;color:{FINE};width:560px;max-width:560px;">
+    <td colspan="2" style="padding:10px 0 0 0;font-size:9px;line-height:1.55;color:{FINE};">
       {LEGAL}
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="padding:6px 0 0 0;font-size:9px;line-height:1.55;color:{FINE};width:560px;max-width:560px;">
+    <td colspan="2" style="padding:6px 0 0 0;font-size:9px;line-height:1.55;color:{FINE};">
       {SECRECY}
     </td>
   </tr>
