@@ -223,7 +223,7 @@ p{margin:0}
 .team-kidp:hover{color:#fff!important}
 .team{display:flex;flex-direction:column;gap:28px}
 .team-photo-light{background:#d9dadb}@media (min-width:1025px){.team-card-rev{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.team-card-rev>picture{order:2}}
-.team-card:first-child .team-photo-light{object-position:58% 20%}
+.team-card:first-child .team-photo-light{object-position:50% 15%}
 @media (max-width:1024px){.team-card{grid-template-columns:1fr}.team-photo{min-height:0;max-height:520px;aspect-ratio:4/5}}
 
 /* Okienko rezerwacji (Zoho Bookings) */
