@@ -95,7 +95,7 @@
 
   /* 8. Magnet – przyciski lekko przyciągają się do kursora */
   document.querySelectorAll('.btn-primary, .btn-outline, .x-btn').forEach(function(btn){
-    if(btn.closest('.nav-links')) return;
+    if(btn.closest('.nav-links')||btn.closest('.n-me-btns')) return;
     btn.style.transition='background .2s, box-shadow .25s, color .2s, border-color .2s';
     var qx=gsap.quickTo(btn,'x',{duration:.5,ease:'power3'}), qy=gsap.quickTo(btn,'y',{duration:.5,ease:'power3'});
     btn.addEventListener('mousemove',function(e){var r=btn.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.28);qy((e.clientY-r.top-r.height/2)*.4)});

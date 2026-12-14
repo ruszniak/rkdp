@@ -202,3 +202,7 @@ a.x-kidp:hover span{color:var(--bronze)}
 .n-prs5 .n-pr small{min-height:2.7em;letter-spacing:.1em;line-height:1.35}
 @media(max-width:640px){.n-prs5 .n-pr small{min-height:0}}
 .f-stack{display:flex;flex-direction:column;gap:28px}
+
+/* Safari ucinał dół przycisków w sekcji o doradcy – bez przycinania i bez efektu magnesu */
+.n-me-btns .btn{overflow:visible!important;isolation:auto!important;transform:none!important;will-change:auto!important}
+.n-me-btns .n-shine::before{display:none}
