@@ -166,7 +166,12 @@ NAV_JS = '''<dialog class="booking-modal" id="booking-modal" aria-labelledby="bo
     var f=document.createElement('iframe'); f.src='https://app.ruszniak.io/umow/?embed=1&bare=1&zrodlo=rkdp'; f.title='Umów spotkanie z doradcą podatkowym'; f.style.cssText='width:100%;height:100%;min-height:600px;border:0;display:block';
     var c=document.getElementById('inline-container'); c.innerHTML=''; c.style.overflow='hidden'; c.appendChild(f);
     f.onload=function(){var l=document.querySelector('#booking-modal .modal-loading'); if(l) l.remove();};
-    window.addEventListener('message',function(e){if(e.data&&e.data.type==='rkdp-umow-close'&&modal.open) modal.close();});
+    window.addEventListener('message',function(e){
+      if(e.origin!=='https://app.ruszniak.io'||!e.data) return;
+      if(e.data.type==='rkdp-umow-close'&&modal.open) modal.close();
+      // płatność za konsultację (imoje, ING) – przejście do bramki płatności w całym oknie
+      if(e.data.type==='rkdp-umow-pay'){try{var u=new URL(String(e.data.url));if(u.protocol==='https:'&&/(^|\\.)(imoje\\.pl|ing\\.pl)$/.test(u.hostname)) location.href=u.href;}catch(x){}}
+    });
   }
   // Szybsze otwieranie: kalendarz wczytuje się w tle – chwilę po wejściu na stronę albo gdy kursor/palec zbliży się do przycisku
   ['pointerover','touchstart','focusin'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.closest&&t.closest('[data-booking-open], a[href*="/umow/"]')) loadZoho();},{capture:true,passive:true});});
