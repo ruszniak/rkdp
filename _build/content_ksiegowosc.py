@@ -44,7 +44,7 @@ body="""
 
 <h2>Jak wygląda współpraca</h2>
 <ol>
-<li><strong>Bezpłatna rozmowa do 20 minut</strong> – poznajemy spółkę i przygotowujemy wycenę.</li>
+<li><strong>Bezpłatna rozmowa do 15 minut</strong> – poznajemy spółkę i przygotowujemy wycenę.</li>
 <li><strong>Umowa i pełnomocnictwa</strong> – do urzędu skarbowego, ZUS, KSeF i e-sprawozdań.</li>
 <li><strong>Przejęcie dokumentacji</strong> – jeśli zmieniasz biuro, zajmujemy się tym za Ciebie (zobacz <a href="/zmiana-biura-rachunkowego">zmiana biura rachunkowego</a>).</li>
 <li><strong>Stały obieg dokumentów</strong> – elektronicznie, z KSeF i bankowości; papierowe dokumenty możesz zostawić w kancelarii na Jagodnie.</li>
@@ -62,7 +62,7 @@ body="""
 </ul>
 """,
 faqs=[
-("Ile kosztuje księgowość spółki z o.o.?","Nie podajemy cennika, bo koszt zależy głównie od liczby dokumentów, VAT, pracowników i formy opodatkowania. Wycenę przygotowujemy po krótkiej rozmowie – pierwsze 20 minut jest bezpłatne."),
+("Ile kosztuje księgowość spółki z o.o.?","Nie podajemy cennika, bo koszt zależy głównie od liczby dokumentów, VAT, pracowników i formy opodatkowania. Wycenę przygotowujemy po krótkiej rozmowie – pierwsze 15 minut jest bezpłatne."),
 ("Czy prowadzicie księgowość spółek na estońskim CIT?","Tak. Pilnujemy warunków estońskiego CIT, ukrytych zysków i rozliczeń CIT-8E, a doradca pomaga ocenić, czy ta forma nadal się opłaca."),
 ("Czy muszę przynosić dokumenty do biura?","Nie. Większość dokumentów trafia do nas elektronicznie – z KSeF, bankowości i e-maila. Dokumenty papierowe możesz zostawić w kancelarii na Jagodnie."),
 ("Kto przygotuje sprawozdanie finansowe?","My – razem z projektami uchwał i e-sprawozdaniem. Zarząd musi je podpisać, a zgromadzenie wspólników zatwierdzić."),
@@ -108,7 +108,7 @@ body="""
 
 <h2>Jak zacząć</h2>
 <ol>
-<li>Bezpłatna rozmowa do 20 minut i wycena.</li>
+<li>Bezpłatna rozmowa do 15 minut i wycena.</li>
 <li>Pełnomocnictwa do urzędu skarbowego, ZUS i KSeF.</li>
 <li>Przejęcie dokumentów od poprzedniego biura (jeśli je zmieniasz) – zobacz <a href="/zmiana-biura-rachunkowego">zmiana biura rachunkowego</a>.</li>
 <li>Comiesięczna informacja o kwotach PIT, VAT i ZUS do zapłaty.</li>
@@ -240,7 +240,7 @@ PAGES.append(dict(
 slug="doradca-podatkowy-jagodno", group="Lokalnie", short="Doradca podatkowy Jagodno",
 nav_desc="Kancelaria przy ul. Beaty Artemskiej",
 title="Doradca podatkowy Jagodno, Wrocław-Krzyki – kancelaria RKDP",
-meta="Kancelaria doradcy podatkowego na Jagodnie (Wrocław-Krzyki), ul. Beaty Artemskiej 11/44. Doradztwo, księgowość, pomoc przy pismach z urzędu skarbowego. Pierwsze 20 minut bezpłatnie.",
+meta="Kancelaria doradcy podatkowego na Jagodnie (Wrocław-Krzyki), ul. Beaty Artemskiej 11/44. Doradztwo, księgowość, pomoc przy pismach z urzędu skarbowego. Pierwsze 15 minut bezpłatnie.",
 eyebrow="Wrocław – Jagodno",
 h1="Doradca podatkowy na Jagodnie",
 lead="Kancelaria RKDP mieści się na wrocławskim Jagodnie, przy ul. Beaty Artemskiej 11/44. Pomagamy firmom i mieszkańcom osiedla w sprawach podatkowych i księgowych – na miejscu albo online.",
@@ -261,7 +261,7 @@ body="""
 
 <h2>Jak dojechać</h2>
 <p>Kancelaria znajduje się przy ul. Beaty Artemskiej 11/44 (52-234 Wrocław), w zachodniej części Jagodna, w dzielnicy Krzyki. Na spotkanie najlepiej umówić się wcześniej – przez kalendarz online albo telefonicznie – żeby doradca miał czas przejrzeć Twoje dokumenty przed rozmową.</p>
-<div class="callout"><strong>Pierwsze 20 minut bezpłatnie</strong>Na pierwszej rozmowie ustalamy, czego potrzebujesz i ile to kosztuje. Możesz przyjść do kancelarii albo porozmawiać z nami online.</div>
+<div class="callout"><strong>Pierwsze 15 minut bezpłatnie</strong>Na pierwszej rozmowie ustalamy, czego potrzebujesz i ile to kosztuje. Możesz przyjść do kancelarii albo porozmawiać z nami online.</div>
 
 <h2>Dla firm z sąsiedztwa</h2>
 <p>Obsługujemy firmy z Jagodna, Wojszyc, Ołtaszyna, Brochowa, Bieńkowic i Partynic, a także z gmin położonych na południe od Wrocławia – <a href="/doradca-podatkowy-siechnice">Siechnic, Radwanic i Żernik Wrocławskich</a>. Dla wielu klientów to po prostu najbliższy doradca podatkowy – bez dojazdów do centrum miasta.</p>
@@ -308,7 +308,7 @@ body="""
 
 <h2>Blisko, ale też zdalnie</h2>
 <p>Z Siechnic i Radwanic na Jagodno jest tylko kilka kilometrów, więc łatwo przyjechać na spotkanie do kancelarii przy ul. Beaty Artemskiej 11/44. Większość spraw prowadzimy jednak zdalnie – dokumenty przesyłasz elektronicznie, a rozmowy odbywamy telefonicznie lub online.</p>
-<div class="callout"><strong>Pierwsze 20 minut bezpłatnie</strong>Opowiedz o swojej sprawie – powiemy, co możesz zrobić i ile to kosztuje.</div>
+<div class="callout"><strong>Pierwsze 15 minut bezpłatnie</strong>Opowiedz o swojej sprawie – powiemy, co możesz zrobić i ile to kosztuje.</div>
 """,
 faqs=[
 ("Czy obsługujecie też gminę Kobierzyce i Żórawinę?","Tak. Pracujemy z klientami z całego powiatu wrocławskiego, a większość spraw prowadzimy zdalnie."),

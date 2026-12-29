@@ -493,9 +493,9 @@ def build_pricing_page():
         if unit: ps["unitText"] = unit
         return {"@type": "Offer", "itemOffered": {"@type": "Service", "name": name}, "priceSpecification": ps}
     ld = [breadcrumb_ld(crumbs), {"@context": "https://schema.org", "@type": "OfferCatalog", "name": "Cennik RKDP – doradztwo podatkowe i księgowość", "url": SITE + path, "itemListElement": [
-        offer("Konsultacja wstępna (do 20 minut)", 0), offer("Konsultacja podatkowa", 300, "godzina"),
+        offer("Konsultacja wstępna (do 15 minut)", 0), offer("Konsultacja podatkowa", 300, "godzina"),
         offer("Abonament Doradca Podatkowy", 369, "miesiąc"), offer("Abonament Księgowość JDG + Doradca Podatkowy", 419, "miesiąc"), offer("Abonament Księgowość + Doradca Podatkowy", 790, "miesiąc")]}]
-    body = head('Cennik – doradca podatkowy i księgowość Wrocław | RKDP', 'Cennik RKDP: pierwsza konsultacja do 20 minut bezpłatnie, konsultacja podatkowa od 300 zł/h, abonament doradcy od 369 zł, księgowość JDG z doradcą od 419 zł, księgowość z doradcą od 790 zł miesięcznie.', path, extra_ld=ld)
+    body = head('Cennik – doradca podatkowy i księgowość Wrocław | RKDP', 'Cennik RKDP: pierwsza konsultacja do 15 minut bezpłatnie, konsultacja podatkowa od 300 zł/h, abonament doradcy od 369 zł, księgowość JDG z doradcą od 419 zł, księgowość z doradcą od 790 zł miesięcznie.', path, extra_ld=ld)
     body += f'''<main>
 <section class="wrap page-hero"><div class="inner">
   {crumbs_html(crumbs)}
@@ -504,7 +504,7 @@ def build_pricing_page():
   <p class="lead">Zacznij od bezpłatnej rozmowy z doradcą podatkowym – a potem wybierz jednorazową konsultację albo stałą opiekę: samego doradcy lub księgowości razem z doradcą.</p>
 </div></section>
 <section class="wrap pricing pricing-page" aria-label="Pakiety i ceny">{grid}</section>
-{cta_band('Nie wiesz, który pakiet wybrać?', 'Umów bezpłatną 20-minutową rozmowę – doradzimy i przygotujemy wycenę.')}
+{cta_band('Nie wiesz, który pakiet wybrać?', 'Umów bezpłatną 15-minutową rozmowę – doradzimy i przygotujemy wycenę.')}
 </main>
 {footer_html()}
 {NAV_JS}
@@ -563,7 +563,7 @@ def build_terms_page():
   </article>
   {aside_html(['czynnosci-sprawdzajace', 'kontrola-podatkowa', 'postepowanie-podatkowe', 'odwolanie-od-decyzji', 'skarga-kasacyjna-nsa'])}
 </div>
-{cta_band('Termin biegnie?', 'Zadzwoń albo umów bezpłatną 20-minutową rozmowę – przygotuj datę doręczenia pisma.')}
+{cta_band('Termin biegnie?', 'Zadzwoń albo umów bezpłatną 15-minutową rozmowę – przygotuj datę doręczenia pisma.')}
 </main>
 {footer_html()}
 {NAV_JS}

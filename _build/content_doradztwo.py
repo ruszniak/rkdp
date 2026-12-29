@@ -7,7 +7,7 @@ PAGES.append(dict(
 slug="doradztwo-podatkowe", group="Doradztwo podatkowe", short="Doradca podatkowy Wrocław",
 nav_desc="Stałe i jednorazowe doradztwo dla firm",
 title="Doradca podatkowy Wrocław – doradztwo dla firm i rodzin | RKDP",
-meta="Doradca podatkowy we Wrocławiu: porady, opinie, interpretacje i reprezentacja przed urzędem skarbowym. Firmy rodzinne, spółki i JDG. Pierwsze 20 minut bezpłatnie.",
+meta="Doradca podatkowy we Wrocławiu: porady, opinie, interpretacje i reprezentacja przed urzędem skarbowym. Firmy rodzinne, spółki i JDG. Pierwsze 15 minut bezpłatnie.",
 eyebrow="Doradztwo podatkowe",
 h1="Doradca podatkowy we Wrocławiu",
 lead="Doradzamy przedsiębiorcom, spółkom i firmom rodzinnym, zanim podejmą decyzję – i reprezentujemy ich, gdy sprawa trafi do urzędu skarbowego lub sądu. Pracujemy jako spółka doradztwa podatkowego wpisana do rejestru KIDP pod nr 855.",
@@ -33,7 +33,7 @@ body="""
 
 <h2>Jak pracujemy</h2>
 <ol>
-<li><strong>Bezpłatna rozmowa do 20 minut.</strong> Opowiadasz o sprawie, a my mówimy, czego potrzebujesz – porady, opinii, interpretacji, pełnomocnika czy stałej współpracy – i od czego zależy koszt.</li>
+<li><strong>Bezpłatna rozmowa do 15 minut.</strong> Opowiadasz o sprawie, a my mówimy, czego potrzebujesz – porady, opinii, interpretacji, pełnomocnika czy stałej współpracy – i od czego zależy koszt.</li>
 <li><strong>Analiza dokumentów.</strong> Umowy, deklaracje, korespondencja z urzędem, księgi. Bez tego nie dajemy odpowiedzi „na oko”.</li>
 <li><strong>Rekomendacja na piśmie.</strong> Krótko: co zrobić, jakie są ryzyka i ile to kosztuje podatkowo. Gdy trzeba – z wariantami i obliczeniami.</li>
 <li><strong>Wdrożenie.</strong> Przygotowujemy uchwały, umowy, wnioski, pisma i deklaracje albo prowadzimy sprawę jako pełnomocnik.</li>
@@ -43,7 +43,7 @@ body="""
 <p>Wynagrodzenie ustalamy indywidualnie, przed rozpoczęciem pracy. Zależy od rodzaju sprawy (porada, opinia, wniosek, reprezentacja), liczby dokumentów do analizy, wartości transakcji i stopnia ryzyka oraz od tego, czy chodzi o jednorazowe zlecenie, czy stałą współpracę. Dla firm, które regularnie potrzebują doradcy, przygotowaliśmy <a href="/abonament-doradczy">abonament doradczy</a>.</p>
 """,
 faqs=[
-("Czy pierwsza rozmowa jest płatna?","Nie. Pierwsze 20 minut rozmowy z doradcą jest bezpłatne – online, telefonicznie lub w kancelarii na Jagodnie. W tym czasie ustalamy, czego potrzebujesz i ile to będzie kosztować."),
+("Czy pierwsza rozmowa jest płatna?","Nie. Pierwsze 15 minut rozmowy z doradcą jest bezpłatne – online, telefonicznie lub w kancelarii na Jagodnie. W tym czasie ustalamy, czego potrzebujesz i ile to będzie kosztować."),
 ("Czy muszę mieć u was księgowość, żeby skorzystać z doradztwa?","Nie. Doradzamy także firmom, które mają własną księgową lub biuro rachunkowe, i w razie potrzeby współpracujemy z nimi bezpośrednio."),
 ("Czy pracujecie tylko z firmami z Wrocławia?","Kancelaria mieści się na wrocławskim Jagodnie, ale większość spraw prowadzimy zdalnie, więc obsługujemy klientów z całej Polski."),
 ("Czy doradca podatkowy odpowiada za udzieloną poradę?","Tak. Doradca i spółka doradztwa podatkowego mają obowiązkowe ubezpieczenie OC i odpowiadają za szkody wyrządzone przy wykonywaniu czynności doradztwa."),
@@ -423,7 +423,7 @@ body="""
 </ol>
 
 <h2>Od czego zależy wycena</h2>
-<p>Od rozmiaru i struktury majątku, liczby członków rodziny i wariantów do porównania oraz od tego, czy po analizie zakładamy fundację, przekształcamy firmę lub przygotowujemy umowy. Pierwsza rozmowa – do 20 minut – jest bezpłatna.</p>
+<p>Od rozmiaru i struktury majątku, liczby członków rodziny i wariantów do porównania oraz od tego, czy po analizie zakładamy fundację, przekształcamy firmę lub przygotowujemy umowy. Pierwsza rozmowa – do 15 minut – jest bezpłatna.</p>
 """,
 faqs=[
 ("Czy przekazanie firmy dziecku jest zwolnione z podatku?","Darowizna na rzecz dziecka może być zwolniona z podatku od spadków i darowizn, jeśli zostanie zgłoszona na formularzu SD-Z2 w ciągu 6 miesięcy (lub zawarta w akcie notarialnym). Trzeba jednak sprawdzić skutki w innych podatkach, np. VAT i PIT."),
@@ -470,7 +470,7 @@ body="""
 <p>Podatek od nieruchomości ustala wójt, burmistrz lub prezydent miasta, a stawki uchwala rada gminy – we Wrocławiu inne niż np. w gminie Siechnice. Najczęstsze spory dotyczą klasyfikacji budynków i gruntów „związanych z działalnością gospodarczą”, powierzchni i podstawy opodatkowania. Od decyzji organu gminy przysługuje odwołanie do samorządowego kolegium odwoławczego w terminie 14 dni – przygotowujemy je i prowadzimy sprawę dalej przed WSA.</p>
 
 <h2>Od czego zależy wycena</h2>
-<p>Od wartości i liczby nieruchomości, historii ich nabycia (spadek, darowizna, podział majątku) oraz od tego, czy potrzebna jest interpretacja, rozliczenie PIT-39 czy odwołanie od decyzji. Pierwsze 20 minut rozmowy jest bezpłatne.</p>
+<p>Od wartości i liczby nieruchomości, historii ich nabycia (spadek, darowizna, podział majątku) oraz od tego, czy potrzebna jest interpretacja, rozliczenie PIT-39 czy odwołanie od decyzji. Pierwsze 15 minut rozmowy jest bezpłatne.</p>
 """,
 faqs=[
 ("Sprzedaję mieszkanie po 4 latach. Czy zapłacę podatek?","Prawdopodobnie tak, chyba że pięcioletni termin liczony od końca roku nabycia już minął albo przeznaczysz pieniądze na własne cele mieszkaniowe w ciągu 3 lat i skorzystasz z ulgi. Liczy się dokładna data nabycia i sposób nabycia."),
@@ -533,7 +533,7 @@ body="""
 
 <h2>Jak zacząć</h2>
 <ol>
-<li>Umów bezpłatną rozmowę do 20 minut – telefonicznie, online albo w kancelarii.</li>
+<li>Umów bezpłatną rozmowę do 15 minut – telefonicznie, online albo w kancelarii.</li>
 <li>Opowiedz o firmie i typowych pytaniach; zaproponujemy pakiet i wycenę.</li>
 <li>Podpisujemy umowę i ustalamy kanały kontaktu – od tej chwili pytasz, kiedy potrzebujesz.</li>
 </ol>

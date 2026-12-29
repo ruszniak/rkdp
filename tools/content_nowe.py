@@ -21,7 +21,7 @@ PAGES = [
  ['h2', 'Co robimy jako pełnomocnik'],
  ['ul', ['przeglądamy akta i oceniamy ryzyko oraz możliwe scenariusze,', 'przygotowujemy pisma, wyjaśnienia i wnioski dowodowe,', 'uczestniczymy w przesłuchaniach świadków i strony,', 'składamy stanowisko przed wydaniem decyzji,', 'piszemy odwołanie i prowadzimy sprawę dalej – do <a href="/odwolanie-od-decyzji/">WSA</a> i <a href="/skarga-kasacyjna-nsa/">NSA</a>.']],
  ['h2', 'Od czego zależy wycena'],
- ['p', 'Wycena zależy od objętości akt, liczby okresów i podatków objętych postępowaniem oraz liczby czynności z udziałem pełnomocnika. Przy dłuższych sprawach proponujemy wynagrodzenie za etapy. Pierwsza rozmowa – do 20 minut – jest bezpłatna.'],
+ ['p', 'Wycena zależy od objętości akt, liczby okresów i podatków objętych postępowaniem oraz liczby czynności z udziałem pełnomocnika. Przy dłuższych sprawach proponujemy wynagrodzenie za etapy. Pierwsza rozmowa – do 15 minut – jest bezpłatna.'],
 ],
 'faq': [
  ['Czy muszę osobiście stawiać się w urzędzie?', 'Nie zawsze. Po zgłoszeniu pełnomocnictwa korespondencja i większość czynności przechodzi przez pełnomocnika. Na przesłuchanie strony możesz zostać wezwany osobiście – wtedy idziemy razem.'],
@@ -83,7 +83,7 @@ PAGES = [
  ['h2', 'Co robimy jako pełnomocnik'],
  ['ul', ['analizujemy tytuł wykonawczy, decyzję i stan rachunku podatnika,', 'przygotowujemy zarzuty i zażalenia w postępowaniu egzekucyjnym,', 'wnioskujemy o wstrzymanie lub ograniczenie egzekucji,', 'piszemy wnioski o raty, odroczenie i umorzenie zaległości – z uzasadnieniem i dokumentami,', 'prowadzimy kontakt z urzędem skarbowym i gminą (podatek od nieruchomości),', 'sprawdzamy, czy zaległość nie przedawniła się albo nie została określona z błędem.']],
  ['h2', 'Od czego zależy wycena'],
- ['p', 'Wycena zależy od kwoty zaległości, etapu egzekucji i liczby pism. Pierwsza rozmowa – do 20 minut – jest bezpłatna; po przejrzeniu dokumentów podajemy cenę przed rozpoczęciem pracy.'],
+ ['p', 'Wycena zależy od kwoty zaległości, etapu egzekucji i liczby pism. Pierwsza rozmowa – do 15 minut – jest bezpłatna; po przejrzeniu dokumentów podajemy cenę przed rozpoczęciem pracy.'],
 ],
 'faq': [
  ['Urząd zajął mi konto – co zrobić najpierw?', 'Sprawdź datę doręczenia odpisu tytułu wykonawczego – od niej biegnie 7 dni na zarzuty. Prześlij nam pisma; ocenimy, czy zarzuty mają podstawę i czy da się ograniczyć zajęcie, żeby firma mogła płacić bieżące zobowiązania.'],
